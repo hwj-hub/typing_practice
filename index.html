@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e7490">
+<title>타자연습 · 타자 속도 측정 — 한글·영어 타자 연습 사이트, 자리 연습·긴 글·타자 게임 (무료·설치 없이)</title>
+<meta name="description" content="설치 없이 브라우저에서 바로 하는 무료 타자연습입니다. 한글(두벌식)과 영어 타자를 자리 연습·낱말 연습·짧은 글·긴 글 순서로 연습하고, 1분 동안 맞게 누른 자판 수로 타수와 정확도를 바로 잽니다. 화면 키보드가 다음에 누를 글쇠를 손가락 색으로 알려 주고, 끝나면 자주 틀린 글쇠를 키보드 그림으로 보여 줍니다. 애국가·윤동주 서시·김소월 진달래꽃 등 저작권이 끝난 긴 글, 1분·3분·5분 타자 속도 측정, 떠오르는 풍선 낱말을 치는 타자 게임, 기록 그래프와 결과 그림·기록 링크까지 휴대폰에서도 됩니다.">
+<meta property="og:title" content="타자연습 · 타자 속도 측정 — 한글·영어 타자 연습">
+<meta property="og:description" content="자리 연습부터 긴 글까지, 다음 글쇠를 손가락 색으로 알려 주는 타자 연습. 타수·정확도·기록 그래프·풍선 타자 게임까지 무료.">
+<meta property="og:type" content="website">
+<!-- 링크 미리보기 그림: 스크래퍼는 절대 주소만 읽으므로 배포 주소로 적는다. 그림은 make_thumbnail.py 가 만든 og-image.png(1200×630) -->
+<meta property="og:image" content="https://hwj-hub.github.io/typing_practice/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="타자연습 — 칠 글자와 다음 글쇠가 손가락 색으로 빛나는 화면 키보드, 타수와 정확도">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%8C%A8%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  color-scheme:light dark;
+  --bg:#f4f2fa; --card:#fff; --card2:#f6f7fc; --fg:#161b2e; --muted:#566079; --line:#dfe3ef;
+  --accent:#6d28d9; --accent2:#db2777; --afg:#fff;
+  --ok:#0f766e; --okbg:#e6f3f1; --warn:#b45309; --warnbg:#fef4e6; --danger:#c81e1e; --dangerbg:#fdecec;
+  --info:#475569; --infobg:#eef1f6;
+  --shadow:0 1px 2px rgba(16,22,48,.05),0 8px 24px -14px rgba(16,22,48,.32);
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){
+ :root{
+  --bg:#0b0f1c; --card:#141a2c; --card2:#111626; --fg:#e9edf8; --muted:#a7b0c9; --line:#28304a;
+  --accent:#c4b5fd; --accent2:#f9a8d4; --afg:#1e0b3a;
+  --ok:#34d399; --okbg:#0f2a22; --warn:#fbbf24; --warnbg:#2a2110; --danger:#f87171; --dangerbg:#2c1414;
+  --info:#c3ccd8; --infobg:#1f242e;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -16px rgba(0,0,0,.8);
+ }
+}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px calc(70px + env(safe-area-inset-bottom))}
+.hide{display:none !important}
+.nw{white-space:nowrap}
+
+/* ══ 광고 슬롯 ══ 자리만 비워 두고 화면 폭에 맞는 크기를 AD 가 채운다.
+   크기를 미리 잡아 두어 광고가 늦게 떠도 화면이 밀리지 않는다(애드핏: 광고 공간은 고정되어야 함) */
+.ad-slot{display:flex;align-items:center;justify-content:center;margin:10px auto;max-width:100%}
+.ad-top{width:320px;height:50px;max-width:100%}
+.ad-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);
+  border-radius:8px;background:var(--card2);color:var(--muted);font-size:11px;letter-spacing:.08em;font-weight:600}
+/* ── 인앱 브라우저 안내 띠 ── 앱 안 WebView 는 파일을 내려받지 못한다 */
+.iabar{display:none;align-items:center;gap:10px;margin:10px 0 0;padding:11px 12px;border-radius:12px;
+  background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 34%,transparent);line-height:1.5}
+body.inapp .iabar{display:flex}
+.iabar .ia-t{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--fg)}
+.iabar .ia-t small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.iabar .ia-go{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:800;color:#fff;border:0;border-radius:999px;
+  padding:9px 14px;min-height:38px;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+@media (prefers-color-scheme:dark){.iabar .ia-go{color:var(--afg)}}
+/* 닫기는 휴대폰에서 누르기 쉽게 36px(터치 대상 최소) */
+.iabar .ia-x{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;
+  color:var(--muted);font:inherit;font-size:12px;line-height:1;cursor:pointer}
+/* ── 앱 안에서 열었을 때 막는 창 ── 토스트(z-index 99)보다는 아래에 둔다 */
+.iamodal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px;
+  background:rgba(8,14,20,.72);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+body.ia-lock{overflow:hidden}
+body.ia-lock .iamodal{display:flex}
+body.ia-lock .wrap{pointer-events:none}
+.iasheet{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  width:100%;max-width:420px;max-height:92vh;overflow:auto;padding:22px 18px 16px;text-align:center}
+.iasheet .iaic{font-size:34px;line-height:1;margin-bottom:10px}
+.iasheet h2{font-size:17.5px;font-weight:800;letter-spacing:-.02em;margin:0 0 10px;line-height:1.45}
+.iap{font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.7;margin:0 0 14px}
+.iap b{color:var(--fg);font-weight:800}
+.iasteps{text-align:left;margin:0 0 16px;padding:12px 14px 12px 32px;border-radius:12px;background:var(--card2);
+  font-size:13px;font-weight:600;color:var(--muted);line-height:1.7}
+.iasteps li+li{margin-top:5px}
+.iasteps b{color:var(--fg);font-weight:800}
+.iabtn{display:block;width:100%;font:inherit;font-size:15px;font-weight:800;color:#fff;border:0;border-radius:12px;
+  padding:14px;min-height:52px;cursor:pointer;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.iabtn{color:var(--afg)}}
+.iafine{margin:12px 0 0;font-size:12px;font-weight:600;color:var(--muted);line-height:1.6}
+.iafine button{font:inherit;font-size:12px;font-weight:700;color:var(--muted);background:none;border:0;padding:6px 8px;
+  text-decoration:underline;cursor:pointer;min-height:36px}
+.dwarn{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--warnbg);font-size:12.5px;font-weight:700;line-height:1.6}
+/* 문장 속 단추라 줄 높이는 그대로 두고(음수 여백) 누르는 면만 넓힌다 */
+.dwarn button{font:inherit;font-size:12.5px;font-weight:800;color:var(--accent);background:none;border:0;padding:9px 2px;margin:-9px 0;
+  text-decoration:underline;cursor:pointer}
+.ad-lab{display:block;text-align:center;font-size:9.5px;font-weight:700;letter-spacing:.14em;color:var(--muted);opacity:.7;margin:12px 0 -4px}
+body.no-ad .ad-slot,.ad-none{display:none !important}
+/* PC 옆 칸 — 결과 카드 바로 위 320×50 (좁은 화면에서는 숨긴다) */
+@media (max-width:979px){#ad-side{display:none}}
+@media (min-width:980px){#ad-side{margin:14px auto 0}}
+
+/* ── 하단 오버형 ── 콘텐츠를 가리지 않도록 본문 아래 여백을 같이 늘린다(애드핏: 콘텐츠를 덮는 배치 금지).
+   입력 중(아래 바가 떠 있을 때)에는 띄우지 않는다 — 핵심 행동 중 광고 노출 금지 조항 */
+#anchor{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;justify-content:center;
+  background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 22px -14px rgba(0,0,0,.55);
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom));transform:translateY(120%);
+  /* 내려가 있어도 「광고」 라벨(top:-11px)과 닫기(top:-38px)는 바 위쪽에 붙어 있어 화면에 걸쳐 보인다 → 통째로 감춘다.
+     미끄러져 내려간 뒤(.22s) 감추고, 올라올 때는 바로 보이게 한다.
+     ins 는 바가 올라온 뒤에 preload 로 만들므로 애드핏 보임 검사와는 무관하다 */
+  visibility:hidden;pointer-events:none;transition:transform .22s,visibility 0s linear .22s}
+#anchor.on{transform:none;visibility:visible;pointer-events:auto;transition:transform .22s,visibility 0s}
+#anchor .ad-slot{margin:0}
+#anchor .amk{position:absolute;left:10px;top:-11px;font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--muted);
+  background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 5px;line-height:15px}
+/* 닫기는 광고 영역 밖에 둔다 — 광고 안에 닫기 버튼을 넣는 것은 금지(오클릭 방지) */
+#anchor .axl{position:absolute;right:6px;top:-38px;width:36px;height:36px;border-radius:50%;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;line-height:1;box-shadow:var(--shadow)}
+#anchor .axl::before{content:'';position:absolute;inset:-6px}
+body.anch .wrap{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+body.anch #toast{bottom:calc(118px + env(safe-area-inset-bottom))}
+@media (min-width:980px){#anchor{display:none}}
+
+/* ── 저장 완료 카드 ── 화면을 덮지 않고 본문 흐름 안에 펼친다(애드핏: 콘텐츠를 덮거나 가리는 영역에 광고 배치 금지) */
+#doneCard{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+#doneCard .ad-lab{margin-top:16px}
+.dmsg{margin:0 0 10px;font-size:14px;font-weight:700;line-height:1.6}
+.dsteps{margin:0;padding:0 0 0 20px;font-size:13px;font-weight:600;line-height:1.75;color:var(--muted)}
+.dsteps b{color:var(--fg);font-weight:800}
+
+header{text-align:center;padding:14px 0 2px}
+.logo{display:inline-flex;align-items:center;gap:9px;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.logo .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
+.tag{font-size:14.5px;font-weight:600;color:var(--muted);margin:8px 0 0;text-wrap:balance}
+.tag b{color:var(--fg)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.badge{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--okbg);color:var(--ok);border:1px solid transparent}
+.badge.gray{background:var(--card2);color:var(--muted);border-color:var(--line)}
+
+.toolbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+
+/* ── 두 칸 배치 · 넓은 화면에서 미리보기를 옆에 붙인다 ── */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:0 16px}
+@media (min-width:980px){
+  .layout{grid-template-columns:minmax(0,1fr) 430px;align-items:start}
+  /* 옆 칸 맨 위에 광고가 들어가므로 미리보기 높이를 그만큼 줄여 「PDF로 저장」이 화면 안에 남게 한다.
+     옆 칸은 화면 높이 안에서 따로 스크롤한다 — sticky 만 두면 옆 칸이 화면보다 길 때
+     맨 위에서 저장했을 때 펼쳐지는 완료 카드(300×250)가 화면 아래로 빠진다 */
+  .side{position:sticky;top:8px;max-height:100vh;overflow:auto;padding-bottom:10px;scrollbar-width:thin}
+  .side .pv-pages{max-height:calc(100vh - 480px);min-height:320px;overflow:auto}
+}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-top:14px}
+.card h2{font-size:12px;font-weight:800;color:var(--muted);margin:0 0 12px;letter-spacing:.07em;
+  display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h2 .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;margin-right:6px;
+  background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);letter-spacing:0;font-size:11.5px}
+.card h2 .opt{font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;letter-spacing:.02em}
+
+/* ── 폼 ── */
+.row{margin-top:14px}
+.lab{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:800;margin-bottom:7px}
+.lab .hint{font-weight:500;color:var(--muted);font-size:12px;text-align:right}
+.lab>span:first-child{flex:0 0 auto}
+input[type=text],input[type=tel],input[type=date],select,textarea{font:inherit;font-size:16px;color:var(--fg);background:var(--card2);
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%;min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 70%,transparent)}
+textarea{resize:vertical;line-height:1.6}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.grid2{display:flex;gap:10px;flex-wrap:wrap}
+.grid2>div{flex:1 1 180px;min-width:0}
+.grid2>div.wide{flex:2 1 240px}
+.seg{display:flex;gap:5px;flex-wrap:wrap}
+.seg button,.rgrid button,.tgrid button{flex:1 1 0;border:1px solid var(--line);background:var(--card2);color:var(--muted);font:inherit;
+  font-size:13.5px;font-weight:800;padding:9px 8px;border-radius:10px;cursor:pointer;min-height:46px;transition:.15s;min-width:72px}
+.seg button:hover,.rgrid button:hover,.tgrid button:hover{border-color:var(--accent)}
+.seg button.on,.rgrid button.on,.tgrid button.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.seg button .s,.rgrid button .s,.tgrid button .s{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:1px;line-height:1.4}
+.seg button.on .s,.rgrid button.on .s,.tgrid button.on .s{color:var(--accent)}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.rgrid button{min-width:0;padding:8px 6px}
+@media (min-width:600px){.rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 문서 종류 — 휴대폰 2칸, 넓으면 4칸 */
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tgrid button{min-width:0;padding:11px 10px;text-align:left;min-height:64px}
+.tgrid button b{display:block;font-size:14.5px;font-weight:800;color:var(--fg)}
+.tgrid button.on b{color:var(--accent)}
+@media (min-width:600px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rinfo{margin-top:10px;border-radius:11px;padding:9px 11px 9px 12px;font-size:12.5px;font-weight:700;line-height:1.65;border-left:3px solid}
+.rinfo:empty{display:none}
+.rinfo.ok{background:var(--okbg);color:var(--ok)}
+.rinfo.warn{background:var(--warnbg);color:var(--warn)}
+.rinfo.info{background:var(--infobg);color:var(--info)}
+.chk{display:flex;align-items:flex-start;gap:9px;font-size:14px;font-weight:700;cursor:pointer;padding:8px 0;margin-top:4px}
+.chk input{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto;margin:2px 0 0}
+.chk .d{display:block;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.6;margin-top:1px}
+.unit{display:flex;gap:8px;align-items:center}
+.unit input{flex:1 1 auto}
+.unit span{flex:0 0 auto;font-size:14px;font-weight:800;color:var(--muted)}
+.unit.short input{flex:0 1 90px;text-align:center}
+.sub{border-left:3px solid color-mix(in srgb,var(--accent) 30%,transparent);padding-left:12px;margin-left:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips:empty{display:none}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;
+  padding:6px 11px;border-radius:999px;cursor:pointer;min-height:38px;text-align:left}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+.chips button.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.party{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;background:var(--card2)}
+.party.first{margin-top:0}
+.party .grid2{margin-top:8px}
+.party .grid2:first-of-type{margin-top:0}
+.party input,.party textarea{background:var(--card)}
+.ph{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;margin-bottom:9px}
+.ph em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;background:var(--card)}
+.fine{font-size:12px;font-weight:600;color:var(--muted);line-height:1.65;margin:9px 0 0}
+.fine b{color:var(--fg)}
+.cnote{font-size:12px;font-weight:700;color:var(--accent);margin:7px 0 0;line-height:1.6}
+.cnote:empty{display:none}
+
+.mini{border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:13px;font-weight:700;
+  padding:9px 14px;border-radius:999px;cursor:pointer;min-height:42px;transition:.15s}
+.mini:hover{border-color:var(--accent)}
+.btn{flex:1 1 130px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font:inherit;font-size:14px;font-weight:800;
+  padding:11px 12px;border-radius:12px;cursor:pointer;min-height:48px;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:progress}
+.btn.pri{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.btn.pri{color:var(--afg)}}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions .btn.pri{flex-basis:100%}
+
+/* ── 결과 카드 ── */
+.pv h2 .pvinfo{letter-spacing:.02em;font-weight:700}
+.pv-pages{display:flex;flex-direction:column;gap:12px;background:color-mix(in srgb,var(--muted) 14%,var(--card2));border-radius:12px;padding:12px;
+  border:1px solid var(--line)}
+.pv-pages canvas{display:block;width:100%;height:auto;background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.18),0 6px 18px -10px rgba(0,0,0,.35);cursor:zoom-in}
+
+/* ── 점검 ── */
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.checks li{position:relative;border-radius:11px;padding:9px 11px 9px 34px;font-size:12.5px;font-weight:600;line-height:1.65}
+.checks li b{font-weight:800}
+.checks li::before{position:absolute;left:10px;top:9px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;
+  font-size:10.5px;font-weight:900;line-height:1}
+.checks li.ok{background:var(--okbg);color:var(--ok)}
+.checks li.ok::before{content:"✓";background:var(--ok);color:var(--okbg)}
+.checks li.info{background:var(--infobg);color:var(--info)}
+.checks li.info::before{content:"i";background:var(--info);color:var(--infobg)}
+.checks li.warn{background:var(--warnbg);color:var(--warn)}
+.checks li.warn::before{content:"!";background:var(--warn);color:var(--warnbg)}
+.checks li.bad{background:var(--dangerbg);color:var(--danger)}
+.checks li.bad::before{content:"✕";background:var(--danger);color:var(--dangerbg)}
+
+/* ── 안내 ── */
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding-left:32px;margin-bottom:12px;font-size:14px;font-weight:600;line-height:1.7;counter-increment:st}
+.steps li:last-child{margin-bottom:0}
+.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+  font-size:12px;font-weight:800;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.steps li b{font-weight:800}
+.steps li .d{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.tbw{overflow-x:auto;margin:0 -2px;-webkit-overflow-scrolling:touch}
+table.kt{width:100%;min-width:560px;border-collapse:collapse;font-size:13px;line-height:1.6}
+table.kt th,table.kt td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
+table.kt th{background:var(--card2);font-weight:800;white-space:nowrap}
+table.kt td b{font-weight:800}
+table.kt td.k{font-weight:800;white-space:nowrap}
+.tnote{font-size:12px;font-weight:600;color:var(--muted);line-height:1.7;margin:10px 0 0}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;padding:10px 0;margin:-10px 0}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋ ";color:var(--accent);font-weight:800}
+details[open] summary::before{content:"－ "}
+details p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.8}
+details p b{color:var(--fg)}
+
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:22px;line-height:1.8}
+footer b{color:var(--fg)}
+footer a{color:inherit}
+
+/* ══ 주의 문구 ══ */
+.nbx{border:1px solid var(--warn);border-radius:14px;background:var(--warnbg);padding:14px 15px;margin-top:14px}
+.nbx-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:var(--warn);margin:0 0 10px}
+.nbx-h .ic{flex:0 0 auto;width:19px;height:19px;border-radius:6px;background:var(--warn);color:var(--warnbg);
+  font-size:12px;font-weight:800;display:grid;place-items:center;line-height:1}
+.nbx ul{list-style:none;margin:0;padding:0}
+.nbx li{position:relative;padding-left:12px;margin-bottom:7px;font-size:12px;font-weight:600;line-height:1.68;color:var(--warn)}
+.nbx li:last-child{margin-bottom:0}
+.nbx li::before{content:"·";position:absolute;left:1px;top:-1px;font-weight:800}
+.nbx li b{font-weight:800}
+.nbx .nbx-f{margin:11px 0 0;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--warn) 32%,transparent);
+  font-size:12px;font-weight:700;line-height:1.72;color:var(--warn)}
+.nbx .nbx-f b{font-weight:800}
+
+/* ── 모바일 하단 바 ── */
+#mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;transform:translateY(115%);transition:transform .22s;
+  background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 22px -14px rgba(0,0,0,.55);
+  padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+#mbar.on{transform:none}
+#mbar .in{max-width:700px;margin:0 auto;display:flex;align-items:center;gap:10px}
+#mbar .k{flex:1 1 auto;min-width:0;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.03em}
+#mbar .k b{display:block;font-size:13.5px;font-weight:800;color:var(--fg);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mbar .go{flex:0 0 auto;font:inherit;font-size:13px;font-weight:800;color:#fff;padding:10px 15px;border-radius:999px;border:0;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));min-height:42px}
+@media (prefers-color-scheme:dark){#mbar .go{color:var(--afg)}}
+@media (min-width:980px){#mbar{display:none}}
+
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#14201c;color:#fff;font-size:13.5px;font-weight:700;line-height:1.5;
+  padding:10px 16px;border-radius:14px;width:max-content;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-color-scheme:dark){#toast{background:#e8f1ee;color:#0b1f19}}
+
+@media (max-width:430px){
+  .lab{flex-direction:column;align-items:stretch;gap:2px}
+  .lab .hint{text-align:left}
+  .card{padding:14px}
+  .seg button{font-size:13px;min-width:0}
+  .rgrid button{font-size:13px}
+  .tag{font-size:14px}
+  .rsbox{padding-left:0}
+  .tgrid button b{font-size:14px}
+}
+
+/* ══ 타자연습 전용 ══ */
+:root{--accent:#0e7490;--accent2:#4f46e5;--fz:26px}
+@media (prefers-color-scheme:dark){:root{--accent:#67e8f9;--accent2:#a5b4fc;--afg:#04202a}}
+.gp{font-size:14px;font-weight:600;color:var(--muted);line-height:1.8;margin:10px 0 0}
+.gp b{color:var(--fg);font-weight:800}
+.seg.sm button{min-height:42px;font-size:13px;padding:7px 6px;min-width:0}
+.tb{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);background:var(--card2);color:var(--fg);
+  font:inherit;font-size:13px;font-weight:800;padding:8px 12px;border-radius:10px;cursor:pointer;min-height:42px;white-space:nowrap}
+.tb:hover{border-color:var(--accent)}
+.tb.pri{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+@media (prefers-color-scheme:dark){.tb.pri{color:var(--afg)}}
+
+.type{padding:14px;background:linear-gradient(170deg,color-mix(in srgb,var(--accent) 9%,var(--card)),var(--card) 50%)}
+.gotbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:9px 10px;border-radius:12px;background:var(--okbg);color:var(--ok);font-size:13.5px;font-weight:700}
+.gotbar .gt{flex:1 1 200px;min-width:0}
+.gotbar .gx{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font:inherit;font-size:12px}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.langseg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card2);flex:0 0 auto}
+.langseg button{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:800;padding:7px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.langseg button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.modeseg{display:flex;gap:5px;flex:1 1 360px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:1px}
+.modeseg::-webkit-scrollbar{display:none}
+.modeseg button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);background:var(--card2);color:var(--muted);
+  font:inherit;font-size:13px;font-weight:800;padding:8px 11px;border-radius:999px;cursor:pointer;min-height:42px;white-space:nowrap}
+.modeseg button.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.opts{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.opts .chips{margin-top:0}
+.chips button small{font-weight:600;opacity:.8;margin-left:4px}
+.longopt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.selw{display:flex;align-items:center;gap:8px;flex:1 1 260px;min-width:0;font-size:13px;font-weight:800;color:var(--muted)}
+.selw select{min-height:42px;padding:8px 10px;font-size:15px}
+.longopt .seg{flex:1 1 240px}
+#cntSeg{max-width:330px}
+body:not(.m-drill) #drillChips,body:not(.m-long) #longOpt{display:none}
+body.m-long #cntSeg,body.m-game #cntSeg,body.m-game .stats,body.m-game .tybar{display:none}
+
+/* 성적판 */
+.stats{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:6px;margin-top:12px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 6px;text-align:center;min-width:0}
+.st b{display:block;font-size:21px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2;white-space:nowrap}
+.st span{display:block;font-size:11px;font-weight:700;color:var(--muted)}
+.st small{font-size:10px;font-weight:600}
+.st.big b{color:var(--accent);font-size:26px}
+.tybar{height:5px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}
+.tybar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .25s}
+
+/* 치는 칸 */
+.tybox{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px}
+body.m-game .tybox{display:none}
+.typrev{min-height:22px;font-size:14px;font-weight:600;color:var(--muted);line-height:1.5;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.typrev .ok{color:var(--ok)}.typrev .bad{color:var(--danger)}
+.words-on .typrev{display:flex;gap:6px;justify-content:flex-end;flex-wrap:nowrap}
+.words-on .typrev span{padding:1px 8px;border-radius:999px;background:var(--card2);font-size:13px}
+.tynow{font-size:var(--fz);font-weight:700;line-height:1.55;letter-spacing:.01em;margin:4px 0 8px;min-height:1.6em;word-break:break-all;white-space:pre-wrap}
+.words-on .tynow{text-align:center;font-size:calc(var(--fz) * 1.35);letter-spacing:.04em}
+.tynow span{border-radius:3px}
+.tynow .r{color:color-mix(in srgb,var(--fg) 82%,transparent)}
+.tynow .ok{color:var(--ok)}
+.tynow .bad{color:#fff;background:var(--danger)}
+@media (prefers-color-scheme:dark){.tynow .bad{color:#1b0b0b}}
+.tynow .cm{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.tynow .car{box-shadow:inset 0 -3px 0 var(--accent2);animation:blink 1.1s steps(1) infinite}
+.tynow .end{color:var(--muted);font-size:.7em;margin-left:4px}
+.tynow .xtra{color:#fff;background:var(--danger);text-decoration:line-through}
+.tynow .sp{display:inline-block;min-width:.32em}
+.tynow .bad.sp,.tynow .bad .sp{background:var(--danger)}
+@keyframes blink{50%{box-shadow:none}}
+.tyinw{display:flex;gap:6px}
+.tyinw input{font-size:max(16px,calc(var(--fz) * .78));font-weight:600;min-height:52px;flex:1 1 auto;letter-spacing:.01em}
+.nextb{flex:0 0 52px;font-size:18px}
+@media (pointer:fine){.nextb{display:none}}
+.tytip{min-height:22px;margin-top:7px;font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tytip b{color:var(--fg)}
+.tytip .sh{font-size:12px;color:var(--accent2)}
+.tytip .warnc{color:var(--danger)}
+.fdot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+.tynext{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:calc(var(--fz) * .66);font-weight:600;color:var(--muted);line-height:1.6;min-height:1.6em}
+.tynext:empty{display:none}
+.words-on .tynext{text-align:center}
+.words-on .tynext i{font-style:normal;opacity:.4;margin:0 8px}
+
+/* 화면 키보드 — 손가락 색(--f)으로 칠하고 다음 글쇠만 진하게 */
+.kbdw{margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.kbdw::-webkit-scrollbar{display:none}
+body.nokbd .kbdw{display:none}
+.kbd{--u:calc((100% - 13 * 4px) / 15);display:flex;flex-direction:column;gap:4px;min-width:560px;max-width:760px;margin:0 auto;user-select:none}
+.krow{display:flex;gap:4px}
+.key{position:relative;flex:var(--w) 1 0;height:42px;border-radius:7px;background:color-mix(in srgb,var(--f,#94a3b8) 14%,var(--card));
+  border:1px solid color-mix(in srgb,var(--f,#94a3b8) 40%,var(--line));box-shadow:0 2px 0 color-mix(in srgb,var(--f,#94a3b8) 30%,var(--line));
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--muted);transition:transform .06s,background .1s}
+.key .en{position:absolute;left:6px;top:3px;font-size:10px;font-weight:700;opacity:.75}
+.key .ko{font-size:15px;color:var(--fg)}
+.key .ko i{font-style:normal;font-size:9.5px;opacity:.6;position:absolute;right:5px;top:3px}
+.key.wide .en{position:static;font-size:11px;opacity:1}
+.kbd.en-mode .key .ko{display:none}
+.kbd.en-mode .key .en{position:static;font-size:15px;opacity:1;color:var(--fg)}
+.kbd.en-mode .key.wide .en{font-size:11px;color:var(--muted)}
+.key.bump::after{content:'';position:absolute;bottom:6px;left:50%;width:10px;height:2px;margin-left:-5px;border-radius:2px;background:currentColor;opacity:.5}
+.key.nx,.key.nxs{background:var(--f,#64748b);border-color:var(--f,#64748b);color:#0b1220;box-shadow:0 0 0 3px color-mix(in srgb,var(--f,#64748b) 35%,transparent),0 2px 0 rgba(0,0,0,.25);transform:translateY(-1px)}
+.key.nx .ko,.key.nx .en,.key.nxs .en,.key.nxs .ko{color:#0b1220;opacity:1}
+.key.nxs{background:color-mix(in srgb,var(--f) 70%,#fff)}
+.key.nxb{background:var(--danger);border-color:var(--danger);color:#fff}
+.key.nxb .en{color:#fff;opacity:1}
+.key.pr{transform:translateY(2px);box-shadow:none;filter:brightness(.9)}
+.fingers{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.fingers span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 6px;background:var(--card2)}
+
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.tchk{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:0 10px;min-height:42px;cursor:pointer;background:var(--card2)}
+.tchk input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.zoom{display:flex;gap:4px;margin-left:auto}
+body.m-game #btnOther{display:none}
+
+/* 풍선 게임 */
+.gamewrap{display:none;margin-top:10px;position:relative}
+body.m-game .gamewrap{display:block}
+.ghud{display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);padding:0 4px 6px}
+.ghud b{color:var(--fg);font-variant-numeric:tabular-nums}
+.hearts{color:#e11d48;font-size:18px;letter-spacing:2px}
+.gamewrap{--gh:clamp(230px,44vh,420px)}
+.gfield{position:relative;height:var(--gh);border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(#bae6fd,#e0f2fe 55%,#f0fdf4)}
+@media (prefers-color-scheme:dark){.gfield{background:linear-gradient(#0c2340,#13294b 60%,#1a2f2a)}}
+.gfield.hurt{animation:hurt .35s}
+@keyframes hurt{30%{box-shadow:inset 0 0 0 4px #e11d48}}
+.bal{position:absolute;top:0;left:0;display:flex;flex-direction:column;align-items:center;will-change:transform;pointer-events:none}
+.bal .bb{width:46px;height:56px;border-radius:50% 50% 47% 47%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.75),transparent 28%),var(--bc);
+  box-shadow:inset -5px -7px 0 rgba(0,0,0,.12)}
+.bal .bb::after{content:'';display:block}
+.bal .bs{width:1.5px;height:26px;background:rgba(60,60,80,.45)}
+.bal .bw{position:absolute;top:16px;white-space:nowrap;font-size:16px;font-weight:900;color:#0f172a;background:rgba(255,255,255,.93);border:2px solid var(--bc);
+  border-radius:999px;padding:2px 10px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.bal.pop{animation:pop .5s forwards}
+.bal.fade{opacity:.35}
+@keyframes pop{30%{transform:scale(1.25)}100%{opacity:0;transform:scale(1.6)}}
+.gain{position:absolute;font-size:18px;font-weight:900;color:#16a34a;animation:up .5s forwards;pointer-events:none;text-shadow:0 1px 0 #fff}
+@keyframes up{to{transform:translateY(-34px);opacity:0}}
+.gov{position:absolute;left:0;right:0;top:28px;height:var(--gh);display:flex;align-items:center;justify-content:center;padding:14px}
+.govin{background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;text-align:center;max-width:360px;box-shadow:var(--shadow)}
+.govt{display:block;font-size:19px;font-weight:900;margin-bottom:6px}
+.govin p{font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.7;margin:0 0 12px}
+.govin p b{color:var(--fg)}
+.govin p .big{font-size:30px;font-weight:900;color:var(--accent)}
+.govin .btn{width:100%}
+.govin small{display:block;margin-top:8px;font-size:12px;font-weight:700;color:var(--muted)}
+.gamewrap .tyinw{margin-top:8px}
+#gameIn.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* 결과 */
+#resCard{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.reshead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;padding:6px 0 4px}
+.lvico{font-size:54px;line-height:1}
+.resnum{display:flex;align-items:baseline;gap:6px}
+.resnum b{font-size:58px;font-weight:900;letter-spacing:-.03em;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.resnum span{font-size:16px;font-weight:800;color:var(--muted)}
+.resnum em{font-style:normal;font-size:14px;font-weight:800;color:var(--accent2);margin-left:6px}
+.reslv b{display:block;font-size:20px;font-weight:900}
+.reslv span{font-size:13px;font-weight:600;color:var(--muted)}
+.resgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.resgrid div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+.resgrid b{display:block;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.resgrid span{font-size:11.5px;font-weight:700;color:var(--muted)}
+.resmsg{font-size:14px;font-weight:600;line-height:1.75;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--infobg);color:var(--info)}
+.resmsg b{color:var(--fg)}
+.missbox{margin-top:12px}
+.misst{font-size:13.5px;font-weight:700;margin:0 0 8px}
+.kbd.kmini{min-width:0}
+.kbd.kmini .key{height:30px;font-size:10px;background:color-mix(in srgb,#ef4444 calc(var(--h,0) * 100%),var(--card2));border-color:var(--line);box-shadow:none}
+.kbd.kmini .key .ko{font-size:12px}
+.kbd.kmini .key .en{font-size:8px}
+.kbd.kmini .key .ko i{display:none}
+.kbd.kmini .key.hot .ko,.kbd.kmini .key.hot .en{color:#fff}
+.wrongs{font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 0;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.wrongs:empty{display:none}
+.wc{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:8px;background:var(--dangerbg);color:var(--danger);font-size:15px;font-weight:800}
+.wc i{font-style:normal;font-size:10.5px;opacity:.8}
+
+/* 기록 */
+.recbest{display:flex;flex-wrap:wrap;gap:5px}
+.recbest:empty{display:none}
+.bst{font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--card2)}
+.bst b{color:var(--accent)}
+.reccv{display:block;width:100%;height:120px;margin-top:10px}
+.reclist{list-style:none;margin:8px 0 0;padding:0}
+.reclist li{display:grid;grid-template-columns:76px 1fr auto 50px;gap:6px;align-items:center;font-size:12.5px;font-weight:600;padding:7px 2px;border-top:1px solid var(--line);color:var(--muted)}
+.reclist li b{color:var(--fg);font-weight:800;text-align:right}
+.reclist .ra{text-align:right}
+.reclist li.empty{display:block;text-align:center;padding:14px 4px}
+#recDel{flex:0 1 auto}
+
+@media (max-width:600px){
+  :root{--fz:22px}
+  .langseg{flex:1 1 100%;justify-content:center}
+  .langseg button{flex:1 1 0}
+  .modeseg{flex-wrap:wrap;overflow:visible;flex-basis:100%}
+  .modeseg button{flex:1 1 30%;padding:8px 6px}
+  #drillChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}
+  #drillChips::-webkit-scrollbar{display:none}
+  #drillChips button{flex:0 0 auto;white-space:nowrap}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .st b{font-size:17px}.st.big b{font-size:21px}
+  .st span{font-size:10.5px}
+  .resnum b{font-size:50px}
+  .zoom{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ╔══════════════════════════════════════════════════════════════════════╗
+     ║ 광고 자리 (카카오 애드핏) — 한 화면 3곳 · 단위 ID 는 스크립트의 AD.units 에서     ║
+     ║              휴대폰 ① 맨 위 ② 저장 완료 카드 ③ 하단 오버형                    ║
+     ║              PC   ① 맨 위 ② 옆 칸 내 기록 위 ③ 저장 완료 카드                ║
+     ╚══════════════════════════════════════════════════════════════════════╝ -->
+<div class="ad-slot ad-top" id="ad-top"></div>
+
+<!-- 네이버·카카오 앱 안에서 열렸을 때만 보이는 띠 (body.inapp) -->
+<div class="iabar" id="iabar">
+  <div class="ia-t"><span id="iaMsg">앱 안에서는 그림 저장이 안 될 수 있어요.</span>
+    <small id="iaSub">타자 연습은 그대로 돼요.</small></div>
+  <button class="ia-go" id="iaGo" type="button">크롬에서 열기</button>
+  <button class="ia-x" id="iaX" type="button" aria-label="안내 닫기">✕</button>
+</div>
+
+<header>
+  <div class="logo"><span class="ico">⌨️</span><span>타자연습 · 타자 속도 측정</span></div>
+  <p class="tag"><b>설치 없이 바로 하는 타자 연습</b> · <span class="nw">한글·영문</span> · <span class="nw">자리 연습</span> · <span class="nw">낱말·짧은 글·긴 글</span> · <span class="nw">풍선 게임</span></p>
+  <div class="badges">
+    <span class="badge">⌨️ 다음 글쇠를 손가락 색으로</span>
+    <span class="badge gray">📈 타수·정확도·기록 그래프</span>
+    <span class="badge gray">📱 휴대폰도 돼요</span>
+    <span class="badge gray">무료 · 설치·가입 없음</span>
+  </div>
+</header>
+
+<!-- ══ 타자 연습 ══ -->
+<section class="card type" id="typeCard" aria-label="타자 연습">
+  <div class="gotbar hide" id="gotBar">
+    <span class="gt">🏁 <b id="gotTxt">받은 기록</b></span>
+    <button class="tb pri" id="gotGo" type="button">도전하기</button>
+    <button class="gx" id="gotX" type="button" aria-label="받은 기록 안내 닫기">✕</button>
+  </div>
+  <div class="topbar">
+    <div class="langseg" id="langSeg" role="group" aria-label="언어">
+      <button type="button" data-l="ko" class="on" aria-pressed="true">한글</button>
+      <button type="button" data-l="en" aria-pressed="false">English</button>
+    </div>
+    <div class="modeseg" id="modeSeg" role="group" aria-label="연습 종류"></div>
+  </div>
+  <div class="opts" id="opts">
+    <div class="chips" id="drillChips" aria-label="자리 연습 단계"></div>
+    <div class="longopt" id="longOpt">
+      <label class="selw" for="longSel"><span>글</span><select id="longSel"></select></label>
+      <div class="seg sm" id="limSeg" role="group" aria-label="시간 제한">
+        <button type="button" data-v="0" class="on">끝까지</button><button type="button" data-v="60">1분</button><button type="button" data-v="180">3분</button><button type="button" data-v="300">5분</button>
+      </div>
+    </div>
+    <div class="seg sm" id="cntSeg" role="group" aria-label="문제 수">
+      <button type="button" data-v="5">5개</button><button type="button" data-v="10" class="on">10개</button><button type="button" data-v="20">20개</button>
+    </div>
+  </div>
+
+  <div class="stats" aria-live="off">
+    <div class="st big"><b id="stCpm">0</b><span>타수 <small>타/분</small></span></div>
+    <div class="st"><b id="stAcc">-</b><span>정확도</span></div>
+    <div class="st"><b id="stProg">1 / 10</b><span>진행</span></div>
+    <div class="st"><b id="stTime">0:00</b><span id="stTimeL">시간</span></div>
+  </div>
+  <div class="tybar"><i id="tyBar"></i></div>
+
+  <div class="tybox" id="tyBox">
+    <div class="typrev" id="tyPrev"></div>
+    <div class="tynow" id="tyNow" aria-label="칠 글"></div>
+    <div class="tyinw">
+      <input type="text" id="tyIn" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-label="여기에 똑같이 치세요" placeholder="여기에 똑같이 치고 Enter">
+      <button class="tb nextb" id="btnNext" type="button" aria-label="다음 줄로">⏎</button>
+    </div>
+    <div class="tytip" id="tyTip"></div>
+    <div class="tynext" id="tyNext"></div>
+  </div>
+
+  <!-- 풍선 게임 -->
+  <div class="gamewrap" id="gameWrap">
+    <div class="ghud"><span class="hearts" id="gHearts" aria-label="남은 하트">♥♥♥♥♥</span><span>점수 <b id="gScore">0</b></span><span><b id="gLvl">1</b>단계</span><span>🎈 <b id="gPops">0</b></span></div>
+    <div class="gfield" id="gameField" aria-label="풍선이 떠오르는 곳"></div>
+    <div class="gov" id="gameOv">
+      <div class="govin"><b class="govt" id="gameOvT">🎈 풍선 게임</b><p id="gameOvD"></p>
+        <button class="btn pri" id="gameGo" type="button">▶ 시작</button><small id="gameBest"></small></div>
+    </div>
+    <div class="tyinw"><input type="text" id="gameIn" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="풍선 낱말을 치세요" placeholder="풍선 낱말을 치고 Enter" disabled></div>
+  </div>
+
+  <div class="kbdw" id="kbdW"><div class="kbd" id="kbd" aria-hidden="true"></div></div>
+  <div class="tools">
+    <button class="tb" id="btnRestart" type="button">↺ 다시 시작</button>
+    <button class="tb" id="btnOther" type="button">🔀 다른 글</button>
+    <label class="tchk" for="inKbd"><input type="checkbox" id="inKbd" checked><span>키보드</span></label>
+    <label class="tchk" for="inSnd"><input type="checkbox" id="inSnd"><span>타자 소리</span></label>
+    <div class="zoom" role="group" aria-label="글자 크기"><button class="tb" id="btnSmall" type="button" aria-label="글자 작게">가−</button><button class="tb" id="btnBig" type="button" aria-label="글자 크게">가＋</button></div>
+  </div>
+</section>
+
+<div class="layout">
+<main id="main">
+
+  <!-- ══ 결과 ══ -->
+  <section class="card hide" id="resCard" aria-live="polite">
+    <h2><span>연습 결과</span><span class="opt" id="resLabel"></span></h2>
+    <div class="reshead">
+      <div class="lvico" id="resLvIco">🐇</div>
+      <div class="resnum"><b id="resCpm">0</b><span id="resUnit">타/분</span><em id="resWpm"></em></div>
+      <div class="reslv"><b id="resLv"></b><span id="resLvD"></span></div>
+    </div>
+    <div class="resgrid">
+      <div><b id="resAcc">-</b><span>정확도</span></div>
+      <div><b id="resTime">-</b><span>걸린 시간</span></div>
+      <div><b id="resChars">-</b><span id="resCharsL">맞게 친 글자</span></div>
+    </div>
+    <p class="resmsg" id="resMsg"></p>
+    <div class="missbox" id="resMissBox">
+      <p class="misst" id="resMissTxt"></p>
+      <div class="kbd kmini" id="resKbd" aria-hidden="true"></div>
+      <p class="wrongs" id="resWrong"></p>
+    </div>
+    <div class="actions">
+      <button class="btn pri" id="btnResAgain" type="button">↺ 한 번 더</button>
+      <button class="btn" id="btnResNext" type="button">다음 단계 ▶</button>
+      <button class="btn" id="btnResPng" type="button">⬇️ 결과 그림 저장</button>
+      <button class="btn" id="btnResLink" type="button">🔗 기록 링크 복사</button>
+    </div>
+  </section>
+
+  <section class="card" id="guide">
+    <h2><span>처음이라면 — 기본 자리부터</span><span class="opt">두벌식</span></h2>
+    <ol class="steps">
+      <li><b>검지를 돌기 위에 올려요.</b><span class="d">키보드의 <b>F(ㄹ)</b>와 <b>J(ㅓ)</b>에는 작은 돌기가 있어요. 왼손 검지를 ㄹ, 오른손 검지를 ㅓ에 올리면 나머지 손가락이 저절로 <b>ㅁ ㄴ ㅇ ㄹ / ㅓ ㅏ ㅣ</b> 위에 놓여요.</span></li>
+      <li><b>손가락마다 맡은 줄이 있어요.</b><span class="d">위 키보드의 색이 손가락이에요. 같은 색 글쇠는 같은 손가락으로 누르고, 누른 뒤에는 다시 기본 자리로 돌아와요.</span></li>
+      <li><b>자판을 보지 말고 화면을 봐요.</b><span class="d">처음엔 느려도 화면의 <b>밝게 빛나는 글쇠</b>만 보고 치세요. 며칠만 이어 가면 손이 자리를 기억해요.</span></li>
+      <li><b>속도보다 정확도.</b><span class="d">정확도 95%를 넘기면서 천천히 치는 것이 빨리 늘어요. 틀리면 지우고 고치느라 타수가 더 떨어져요.</span></li>
+    </ol>
+    <div class="fingers" id="fingerLegend"></div>
+  </section>
+
+  <section class="card" id="cpmGuide">
+    <h2><span>타수는 얼마나 나와야 할까</span></h2>
+    <p class="gp" style="margin-top:0"><b>타수</b>는 1분 동안 <b>맞게 누른 자판 수</b>예요. 한글 「한」은 ㅎ·ㅏ·ㄴ 세 번, 「과」는 ㄱ·ㅗ·ㅏ 세 번으로 세요. 띄어쓰기와 문장부호도 한 번씩 들어가요.</p>
+    <div class="tbw"><table class="kt">
+      <thead><tr><th>단계</th><th>한글 타수</th><th>이 정도면</th></tr></thead>
+      <tbody>
+        <tr><td class="k">🌱 새싹</td><td>100타 아래</td><td>자리를 익히는 중이에요. 자리 연습부터 차근차근.</td></tr>
+        <tr><td class="k">🐢 거북이</td><td>100~199타</td><td>채팅·검색은 되지만 긴 글은 지쳐요.</td></tr>
+        <tr><td class="k">🐇 토끼</td><td>200~299타</td><td>과제·메일을 쓰는 데 불편이 없어요.</td></tr>
+        <tr><td class="k">🐎 말</td><td>300~399타</td><td>사무 일에 넉넉해요. 회의록도 따라 적을 수 있어요.</td></tr>
+        <tr><td class="k">🐆 치타</td><td>400~549타</td><td>말하는 속도를 거의 따라가요.</td></tr>
+        <tr><td class="k">🚀 로켓</td><td>550타 이상</td><td>타자 고수예요.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="tnote">단계 이름과 기준은 이 도구가 연습 목표로 정한 것이에요. 자격시험이나 회사마다 재는 방법(글자 수·틀린 글자 감점·시간)이 달라서 같은 사람도 숫자가 다르게 나와요. 영문은 타수를 5로 나눈 <b>WPM</b>(분당 단어 수)도 함께 보여 줘요.</p>
+  </section>
+
+  <section class="card faq" id="faq">
+    <h2><span>자주 묻는 질문</span></h2>
+    <details>
+      <summary>휴대폰으로도 연습할 수 있나요?</summary>
+      <p>네. 휴대폰 자판(천지인·쿼티 어느 것이든)으로 치면 똑같이 타수와 정확도를 재요. 휴대폰에서는 화면 키보드 그림을 숨겨 두었으니, 손가락 위치를 보고 싶으면 아래 「키보드」를 켜세요. 휴대폰 타수는 컴퓨터보다 낮게 나오는 게 보통이에요.</p>
+    </details>
+    <details>
+      <summary>한글을 쳤는데 영어로 나와요.</summary>
+      <p>입력 상태가 영문이라서 그래요. 키보드의 <b>한/영</b> 키(또는 오른쪽 Alt)를 한 번 누르면 한글로 바뀌어요. 이 도구는 「dkssud」처럼 영문이 들어오면 위에 바로 알려 줘요.</p>
+    </details>
+    <details>
+      <summary>타수가 다른 타자 프로그램과 달라요.</summary>
+      <p>재는 방법이 프로그램마다 달라요. 이 도구는 <b>맞게 친 글자의 자판 누름 수</b>만 세고, 틀린 글자는 빼요. 쌍자음(ㄲ)·ㅒ·ㅖ는 Shift와 함께 한 번으로, 겹모음(ㅘ)·겹받침(ㄳ)은 두 번으로 세요. 손을 놓은 채 10초가 넘으면 그 뒤 시간은 빼고 재요.</p>
+    </details>
+    <details>
+      <summary>중간에 틀리면 어떻게 하나요?</summary>
+      <p>틀린 글자는 빨간색으로 보여요. Backspace(←)로 지우고 다시 치면 맞게 쳐진 걸로 바뀌어요. 고치지 않고 Enter를 눌러도 넘어가지만 그 글자는 틀린 걸로 세요.</p>
+    </details>
+    <details>
+      <summary>긴 글은 어떤 글인가요?</summary>
+      <p>애국가와 윤동주·김소월·이육사·한용운·이효석·현진건의 작품처럼 <b>저작권 보호 기간이 끝난 글</b>만 넣었어요. 맞춤법은 요즘 표기로 적었어요. 「한글은 어떻게 만들어졌을까」, 「오래 쳐도 덜 지치는 자세」는 이 도구가 직접 쓴 설명 글이에요.</p>
+    </details>
+    <details>
+      <summary>기록은 어디에 저장되나요?</summary>
+      <p>어디로도 보내지 않아요. 기록은 <b>이 기기의 브라우저에만</b> 남고, 브라우저 방문 기록을 지우면 함께 지워져요. 「기록 링크」는 주소 끝(#)에 타수와 정확도만 적은 것이라 서버에 올라가지 않아요.</p>
+    </details>
+    <details>
+      <summary>붙여넣기가 안 돼요.</summary>
+      <p>연습 칸에서는 일부러 붙여넣기를 막아 두었어요. 직접 친 타수만 기록되게 하려고요.</p>
+    </details>
+  </section>
+
+</main>
+
+<aside id="side" class="side">
+  <!-- 광고 자리 · PC 옆 칸 내 기록 위 320×50 (휴대폰에서는 숨깁니다) -->
+  <div class="ad-slot" id="ad-side"></div>
+  <section class="card" id="recCard">
+    <h2><span>내 기록</span><span class="opt" id="recLang">한글</span></h2>
+    <div class="recbest" id="recBest"></div>
+    <canvas class="reccv" id="recCv" aria-label="최근 타수 그래프"></canvas>
+    <ul class="reclist" id="recList"></ul>
+    <div class="actions"><button class="btn" id="recDel" type="button">기록 지우기</button></div>
+    <p class="fine">기록은 이 기기의 브라우저에만 남아요.</p>
+  </section>
+  <section class="card" id="tipCard">
+    <h2><span>빨라지는 연습 순서</span></h2>
+    <ul class="checks">
+      <li class="info"><b>자리 연습</b> 기본 자리 → 윗줄 → 아랫줄 → 쌍자음, 단계마다 정확도 95%를 넘기고 넘어가요.</li>
+      <li class="info"><b>낱말 연습</b>으로 받침·겹받침(닭, 읽기, 앉다)에 손을 익혀요.</li>
+      <li class="info"><b>짧은 글 → 긴 글</b> 순서로, 하루 10분씩이 한 시간 몰아서보다 나아요.</li>
+      <li class="info">지칠 땐 <b>풍선 게임</b>으로 쉬어 가요.</li>
+    </ul>
+  </section>
+</aside>
+</div>
+
+<section class="card hide" id="doneCard">
+  <h2><span>그림을 저장했습니다</span><button class="mini" id="doneHide" type="button">닫기</button></h2>
+  <p class="dmsg" id="doneMsg"></p>
+  <ol class="dsteps" id="doneSteps"></ol>
+  <p class="dwarn hide" id="doneInapp">파일이 안 보이면 앱 안 브라우저라서 그래요. <button type="button" id="doneGo">크롬에서 열기</button></p>
+  <div id="doneAd"><span class="ad-lab">광고</span><div class="ad-slot" id="ad-done"></div></div>
+</section>
+
+<!-- ══ 주의 문구 ══ -->
+<div class="nbx">
+  <div class="nbx-h"><span class="ic">!</span><span>알아 두세요</span></div>
+  <ul>
+    <li>타수와 단계는 <b>연습 목표를 위한 참고 숫자</b>예요. 자격시험·채용 시험의 공식 타수와 재는 방법이 달라 같은 사람도 다르게 나올 수 있어요.</li>
+    <li>기기·브라우저·자판 앱(특히 휴대폰의 자동 완성·자동 띄어쓰기)에 따라 글자가 다르게 들어가 정확도가 낮게 나올 수 있어요. 자동 고침은 끄고 쓰는 것이 좋아요.</li>
+    <li>오래 치면 손목과 어깨에 무리가 갈 수 있어요. 30분~1시간마다 쉬고, 손목이 아프거나 저리면 연습을 멈추세요.</li>
+    <li>기록은 이 기기의 브라우저에만 남아서, 브라우저 데이터를 지우거나 다른 기기에서 열면 보이지 않아요.</li>
+  </ul>
+  <p class="nbx-f">이 도구는 <b>있는 그대로 제공되며</b>, 사용으로 생긴 일에 대해 <b>제작자와 운영자는 법적 책임을 지지 않습니다.</b></p>
+</div>
+<footer>
+  <b>타자연습 · 타자 속도 측정</b> · 한글 타자 연습 · 영어 타자 연습 · 타자 연습 사이트 · 타자 속도 · 타자 게임 · 자리 연습 · 긴 글 연습<br>
+  함께 보면 좋은 도구: <a href="https://hwj-hub.github.io/keyboard_test/" target="_blank" rel="noopener">키보드 테스트</a> · <a href="https://hwj-hub.github.io/word_chain/" target="_blank" rel="noopener">끝말잇기</a> · <a href="https://hwj-hub.github.io/spelling_quiz/" target="_blank" rel="noopener">맞춤법 퀴즈</a> · <a href="https://hwj-hub.github.io/hanja_worksheet/" target="_blank" rel="noopener">한자 쓰기 학습지</a> · <a href="https://hwj-hub.github.io/reaction_test/" target="_blank" rel="noopener">반응속도 테스트</a> · <a href="https://hwj-hub.github.io/dictation/" target="_blank" rel="noopener">받아쓰기 연습</a><br>
+  긴 글은 저작권 보호 기간이 끝난 작품과 직접 쓴 글만 넣었습니다 · 두벌식 표준 자판 기준<br>
+  입력한 글자는 이 브라우저 안에서만 쓰이며 어디에도 전송되지 않고, 페이지를 연 뒤에는 인터넷 없이도 동작합니다 · 외부 라이브러리 없음
+</footer>
+</div>
+
+<!-- 앱 안(네이버·카카오톡 등) 안내 창 -->
+<div class="iamodal" id="iaModal" role="dialog" aria-modal="true" aria-labelledby="iaTitle">
+  <div class="iasheet">
+    <div class="iaic">📱</div>
+    <h2 id="iaTitle">앱 안에서는 그림이 저장되지 않을 수 있습니다</h2>
+    <p class="iap" id="iaDesc"></p>
+    <ol class="iasteps" id="iaSteps"></ol>
+    <button class="iabtn" id="iaGo2" type="button">크롬에서 열기</button>
+    <p class="iafine"><button type="button" id="iaStay">그냥 볼게요</button></p>
+  </div>
+</div>
+<!-- 광고 자리 ③ 하단 오버형 · 320×50 — 아래쪽 안내 글을 읽는 구간에서만 올라오고, 타자를 치는 중에는 내려가 있습니다. -->
+<div id="anchor"><span class="amk">광고</span><div class="ad-slot" id="ad-anchor"></div>
+  <button class="axl" id="anchorX" type="button" aria-label="광고 닫기">✕</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ════════════════════════════════════════════════════════════
+   타자연습 · 타자 속도 측정 — 라이브러리 없이 순수 JS
+   한글(두벌식)·영문 · 자리 연습 · 낱말 · 짧은 글 · 긴 글 · 풍선 게임 · 타수·정확도 · 기록 그래프 · 결과 그림
+   ════════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = s => String(s).replace(/[&<>"']/g, c => ESC[c]);
+let toastT = 0;
+function toast(msg, ms) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms || 2600);
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+/* 배경 탭에서도 느려지지 않는 양보(타이머는 배경 탭에서 1초로 늘어난다) */
+const _ych = new MessageChannel(); const _yq = [];
+_ych.port1.onmessage = () => { const f = _yq.shift(); if (f) f(); };
+const yieldUI = () => new Promise(r => { _yq.push(r); _ych.port2.postMessage(0); });
+const KP = 'typing_practice.';
+const lsGet = k => { try { return localStorage.getItem(KP + k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(KP + k, v); } catch (e) { /* 사생활 보호 창 등 — 기억만 못 한다 */ } };
+const coarse = () => window.matchMedia('(pointer:coarse)').matches;
+/* 분 → 「1시간 30분」 */
+function fmtMin(m) {
+  m = Math.round(m);
+  const h = Math.floor(m / 60), r = m % 60;
+  return h ? (h + '시간' + (r ? ' ' + r + '분' : '')) : r + '분';
+}
+/* 초 → 「12:05」 또는 「1:02:05」 */
+function fmtClock(s) {
+  s = Math.max(0, Math.ceil(s));
+  const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60;
+  const p = n => String(n).padStart(2, '0');
+  return h ? h + ':' + p(m) + ':' + p(x) : m + ':' + p(x);
+}
+/* 받침에 따라 조사 고르기 */
+function josa(word, a, b) {
+  const c = String(word).trim().slice(-1).charCodeAt(0);
+  if (c >= 0xAC00 && c <= 0xD7A3) return ((c - 0xAC00) % 28) ? a : b;
+  return /[013678lmnr]$/i.test(String(word).trim()) ? a : b;
+}
+
+/* ════════════════════════════════════════════════════════════
+   한글 → 두벌식 자판 누름 순서
+   · 완성형 글자(가~힣)를 초성·중성·종성으로 풀고, 겹모음(ㅘ)·겹받침(ㄳ)은 두 번 누름으로 편다
+   · 쌍자음(ㄲ)·ㅒ·ㅖ 는 Shift 와 함께 누르는 한 번으로 센다(한 손가락 동작)
+   · 타수 = 맞게 친 글자의 자판 누름 수 ÷ 걸린 분. 띄어쓰기·문장부호도 한 번씩
+   ════════════════════════════════════════════════════════════ */
+const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+const JONG = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+/* 두 번 누르는 겹글자 */
+const SPLIT = {
+  'ㅘ': 'ㅗㅏ', 'ㅙ': 'ㅗㅐ', 'ㅚ': 'ㅗㅣ', 'ㅝ': 'ㅜㅓ', 'ㅞ': 'ㅜㅔ', 'ㅟ': 'ㅜㅣ', 'ㅢ': 'ㅡㅣ',
+  'ㄳ': 'ㄱㅅ', 'ㄵ': 'ㄴㅈ', 'ㄶ': 'ㄴㅎ', 'ㄺ': 'ㄹㄱ', 'ㄻ': 'ㄹㅁ', 'ㄼ': 'ㄹㅂ', 'ㄽ': 'ㄹㅅ', 'ㄾ': 'ㄹㅌ', 'ㄿ': 'ㄹㅍ', 'ㅀ': 'ㄹㅎ', 'ㅄ': 'ㅂㅅ'
+};
+/* 두벌식 자모 → [자판 코드, Shift] */
+const JAMO_KEY = {
+  'ㅂ': ['KeyQ'], 'ㅈ': ['KeyW'], 'ㄷ': ['KeyE'], 'ㄱ': ['KeyR'], 'ㅅ': ['KeyT'], 'ㅛ': ['KeyY'], 'ㅕ': ['KeyU'], 'ㅑ': ['KeyI'], 'ㅐ': ['KeyO'], 'ㅔ': ['KeyP'],
+  'ㅁ': ['KeyA'], 'ㄴ': ['KeyS'], 'ㅇ': ['KeyD'], 'ㄹ': ['KeyF'], 'ㅎ': ['KeyG'], 'ㅗ': ['KeyH'], 'ㅓ': ['KeyJ'], 'ㅏ': ['KeyK'], 'ㅣ': ['KeyL'],
+  'ㅋ': ['KeyZ'], 'ㅌ': ['KeyX'], 'ㅊ': ['KeyC'], 'ㅍ': ['KeyV'], 'ㅠ': ['KeyB'], 'ㅜ': ['KeyN'], 'ㅡ': ['KeyM'],
+  'ㅃ': ['KeyQ', 1], 'ㅉ': ['KeyW', 1], 'ㄸ': ['KeyE', 1], 'ㄲ': ['KeyR', 1], 'ㅆ': ['KeyT', 1], 'ㅒ': ['KeyO', 1], 'ㅖ': ['KeyP', 1]
+};
+/* 영문·숫자·문장부호 → [코드, Shift] (미국식 배열 = 우리나라 키보드와 같은 자리) */
+const CH_KEY = (() => {
+  const m = { ' ': ['Space'] };
+  'abcdefghijklmnopqrstuvwxyz'.split('').forEach(c => { m[c] = ['Key' + c.toUpperCase()]; m[c.toUpperCase()] = ['Key' + c.toUpperCase(), 1]; });
+  '0123456789'.split('').forEach(c => { m[c] = ['Digit' + c]; });
+  const sh = { '!': 'Digit1', '@': 'Digit2', '#': 'Digit3', '$': 'Digit4', '%': 'Digit5', '^': 'Digit6', '&': 'Digit7', '*': 'Digit8', '(': 'Digit9', ')': 'Digit0',
+    '_': 'Minus', '+': 'Equal', '{': 'BracketLeft', '}': 'BracketRight', '|': 'Backslash', ':': 'Semicolon', '"': 'Quote', '<': 'Comma', '>': 'Period', '?': 'Slash', '~': 'Backquote' };
+  const pl = { '-': 'Minus', '=': 'Equal', '[': 'BracketLeft', ']': 'BracketRight', '\\': 'Backslash', ';': 'Semicolon', "'": 'Quote', ',': 'Comma', '.': 'Period', '/': 'Slash', '`': 'Backquote' };
+  Object.keys(sh).forEach(c => { m[c] = [sh[c], 1]; });
+  Object.keys(pl).forEach(c => { m[c] = [pl[c]]; });
+  return m;
+})();
+const isHangul = c => { const n = c.charCodeAt(0); return n >= 0xAC00 && n <= 0xD7A3; };
+const isJamo = c => { const n = c.charCodeAt(0); return n >= 0x3131 && n <= 0x3163; };
+/* 글자 하나 → 누르는 자모 목록(한글) 또는 그 글자 자체 */
+function strokes(c) {
+  if (isHangul(c)) {
+    const n = c.charCodeAt(0) - 0xAC00;
+    const j = CHO[Math.floor(n / 588)] + JUNG[Math.floor(n % 588 / 28)] + (n % 28 ? JONG[n % 28] : '');
+    return j.split('').map(x => SPLIT[x] || x).join('').split('');
+  }
+  if (isJamo(c)) return (SPLIT[c] || c).split('');
+  /* 둥근 따옴표·가운뎃점 등은 자판에 없어 한 번으로만 센다 */
+  return [c];
+}
+/* 글자 하나의 자판 누름 수 */
+const strokeCount = c => strokes(c).length;
+const textStrokes = s => { let n = 0; for (const c of s) n += strokeCount(c); return n; };
+/* 문자열 → 자판 누름 [{k:코드, s:Shift}] — 다음에 누를 자판 표시에 쓴다 */
+function keySeq(s) {
+  const out = [];
+  for (const c of s) for (const j of strokes(c)) {
+    const k = JAMO_KEY[j] || CH_KEY[j];
+    out.push(k ? { k: k[0], s: !!k[1], j: j } : { k: '', s: false, j: j });
+  }
+  return out;
+}
+/* 쓰는 중인 마지막 글자가 아직 틀린 게 아닌지 — 「간」은 「가나」를 치는 도중일 수 있다.
+   친 글자의 자모가 목표 글자(와 다음 글자 첫 자모)의 자모 앞부분이면 아직 맞는 중이다 */
+function composingOk(typed, target, next) {
+  if (!typed) return true;
+  const a = strokes(typed), b = strokes(target).concat(next ? strokes(next).slice(0, 1) : []);
+  if (a.length > b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
+/* 한글을 쳐야 하는데 영문이 들어오면 한/영 키 안내 — 「dkssud」 = 안녕 */
+const EN2KO = 'rRseEfaqQtTdwWczxvgkoiOjpuPhynbml';
+function looksWrongIme(typed, target) {
+  if (!typed || !target) return false;
+  const tH = [...target].some(isHangul), yL = /[a-zA-Z]{2,}$/.test(typed);
+  return tH && yL;
+}
+/* 손가락 — 0 왼새끼 1 왼약지 2 왼중지 3 왼검지 4 오검지 5 오중지 6 오약지 7 오새끼 8 엄지 */
+const FINGER = (() => {
+  const f = {};
+  const set = (n, keys) => keys.split(' ').forEach(k => { f[k] = n; });
+  set(0, 'Backquote Digit1 KeyQ KeyA KeyZ ShiftLeft Tab CapsLock');
+  set(1, 'Digit2 KeyW KeyS KeyX');
+  set(2, 'Digit3 KeyE KeyD KeyC');
+  set(3, 'Digit4 Digit5 KeyR KeyT KeyF KeyG KeyV KeyB');
+  set(4, 'Digit6 Digit7 KeyY KeyU KeyH KeyJ KeyN KeyM');
+  set(5, 'Digit8 KeyI KeyK Comma');
+  set(6, 'Digit9 KeyO KeyL Period');
+  set(7, 'Digit0 Minus Equal KeyP BracketLeft BracketRight Backslash Semicolon Quote Slash ShiftRight Enter Backspace');
+  set(8, 'Space');
+  return f;
+})();
+const FINGER_NAME = ['왼손 새끼', '왼손 약지', '왼손 중지', '왼손 검지', '오른손 검지', '오른손 중지', '오른손 약지', '오른손 새끼', '엄지'];
+const FINGER_COLOR = ['#f472b6', '#fb923c', '#facc15', '#4ade80', '#2dd4bf', '#60a5fa', '#a78bfa', '#f87171', '#94a3b8'];
+/* Shift 는 반대 손으로 — 왼손 글쇠면 오른쪽 Shift */
+const shiftFor = code => (FINGER[code] != null && FINGER[code] <= 3) ? 'ShiftRight' : 'ShiftLeft';
+
+/* ════════════════════════════════════════════════════════════
+   연습 글감
+   · 긴 글은 저작권 보호 기간이 끝난 작품만(작가가 1963년 전에 세상을 떠나 보호 기간 만료) — 맞춤법은 요즘 표기로
+   · 속담·낱말·생활 문장과 「한글 이야기」 같은 설명 글은 이 도구가 직접 쓴 것
+   ════════════════════════════════════════════════════════════ */
+const W = s => s.trim().split(/\s+/);
+const TX = {
+  /* 자리 연습 단계 — 새로 익힐 글쇠(n)와 앞에서 익힌 글쇠(o) */
+  drill: {
+    ko: [
+      { id: 'home', name: '기본 자리', sub: 'ㅁㄴㅇㄹ ㅓㅏㅣ', n: W('ㅁ ㄴ ㅇ ㄹ ㅓ ㅏ ㅣ'), o: [] },
+      { id: 'mid', name: '가운데', sub: 'ㅎ ㅗ', n: W('ㅎ ㅗ'), o: W('ㅁ ㄴ ㅇ ㄹ ㅓ ㅏ ㅣ') },
+      { id: 'top', name: '윗줄', sub: 'ㅂㅈㄷㄱㅅ ㅛㅕㅑㅐㅔ', n: W('ㅂ ㅈ ㄷ ㄱ ㅅ ㅛ ㅕ ㅑ ㅐ ㅔ'), o: W('ㅁ ㄴ ㅇ ㄹ ㅎ ㅗ ㅓ ㅏ ㅣ') },
+      { id: 'bot', name: '아랫줄', sub: 'ㅋㅌㅊㅍ ㅠㅜㅡ', n: W('ㅋ ㅌ ㅊ ㅍ ㅠ ㅜ ㅡ'), o: W('ㅁ ㄴ ㅇ ㄹ ㅎ ㅗ ㅓ ㅏ ㅣ ㅂ ㅈ ㄷ ㄱ ㅅ') },
+      { id: 'shift', name: '쌍자음', sub: 'ㅃㅉㄸㄲㅆ ㅒㅖ', n: W('ㅃ ㅉ ㄸ ㄲ ㅆ ㅒ ㅖ'), o: W('ㅂ ㅈ ㄷ ㄱ ㅅ ㅐ ㅔ') },
+      { id: 'all', name: '전체', sub: '모두 섞기', n: W('ㅂ ㅈ ㄷ ㄱ ㅅ ㅛ ㅕ ㅑ ㅐ ㅔ ㅁ ㄴ ㅇ ㄹ ㅎ ㅗ ㅓ ㅏ ㅣ ㅋ ㅌ ㅊ ㅍ ㅠ ㅜ ㅡ ㅃ ㅉ ㄸ ㄲ ㅆ ㅒ ㅖ'), o: [] }
+    ],
+    en: [
+      { id: 'home', name: '기본 자리', sub: 'asdf jkl;', n: W('a s d f j k l ;'), o: [] },
+      { id: 'mid', name: '가운데', sub: 'g h', n: W('g h'), o: W('a s d f j k l ;') },
+      { id: 'top', name: '윗줄', sub: 'qwert yuiop', n: W('q w e r t y u i o p'), o: W('a s d f g h j k l') },
+      { id: 'bot', name: '아랫줄', sub: 'zxcvb nm,.', n: W('z x c v b n m , .'), o: W('a s d f g h j k l e r u i') },
+      { id: 'shift', name: '대문자', sub: 'Shift + 글자', n: W('A S D F G H J K L E R T U I O N M'), o: W('a s d f j k l') },
+      { id: 'num', name: '숫자', sub: '1 ~ 0', n: W('1 2 3 4 5 6 7 8 9 0'), o: [] }
+    ]
+  },
+  words: {
+    ko: W(`사과 바나나 포도 딸기 수박 참외 복숭아 자두 귤 토마토 고구마 감자 옥수수 당근 오이 호박 배추 양파 마늘 버섯 콩나물 시금치
+      학교 교실 선생님 친구 공책 연필 지우개 필통 가방 책상 의자 칠판 운동장 도서관 급식 숙제 시험 방학 졸업 입학
+      가족 할머니 할아버지 동생 언니 오빠 누나 삼촌 이모 고모 사촌 이웃 손님
+      하늘 구름 바람 햇살 무지개 소나기 눈사람 봄비 단풍 나뭇잎 바다 파도 모래 강물 시냇물 폭포 산길 들판 꽃밭 달빛 별빛
+      컴퓨터 키보드 마우스 모니터 휴대폰 충전기 이어폰 스피커 냉장고 세탁기 텔레비전 선풍기 에어컨 청소기 전기밥솥
+      기차 버스 지하철 자전거 비행기 택시 자동차 배낭 여권 기차역 정류장 공항 터미널 신호등 횡단보도
+      행복 사랑 우정 희망 용기 감사 약속 노력 웃음 기쁨 추억 자유 평화 배려 인사 칭찬
+      떡볶이 김밥 라면 비빔밥 불고기 된장찌개 김치찌개 냉면 짜장면 짬뽕 삼겹살 갈비탕 순두부 만두 붕어빵 호떡 팥빙수 식혜 미역국 떡국
+      강아지 고양이 토끼 다람쥐 호랑이 사자 코끼리 기린 원숭이 펭귄 돌고래 거북이 부엉이 참새 비둘기 나비 잠자리 개구리 고래 꿀벌
+      월요일 화요일 수요일 목요일 금요일 토요일 일요일 아침 점심 저녁 새벽 오늘 내일 어제 주말 생일 명절
+      축구 야구 농구 배구 수영 달리기 줄넘기 등산 탁구 배드민턴 태권도 줄다리기 피아노 그림 노래 춤
+      닭갈비 읽기 앉다 많이 끓다 짧다 밟다 넓다 값 삶 몫 흙 깎다 뚫다 쌍둥이 빨래 꽃게 뻐꾸기 쑥떡 짝꿍 씨앗 꼬리 찌개 뜀틀
+      회의 의견 확인 원래 괜찮다 왜냐하면 외투 위치 웬일 뭐라고 쉬는날 의자 희망 귀여운 원숭이 과자 화요일 돼지 뇌 쥐 꿰매다`),
+    en: W(`the of and to in is you that it he was for on are as with his they at be this have from or one had by word but not what all
+      were we when your can said there use an each which she do how their if will up other about out many then them these so some her
+      would make like him into time has look two more write go see number no way could people my than first water been call who oil
+      its now find long down day did get come made may part over new sound take only little work know place year live me back give most
+      very after thing our just name good sentence man think say great where help through much before line right too mean old any same
+      tell boy follow came want show also around form three small set put end does another well large must big even such because turn
+      here why ask went men read need land different home us move try kind hand picture again change off play spell air away animal house
+      point page letter mother answer found study still learn should world high every near add food between own below country plant last
+      school father keep tree never start city earth eye light thought head under story saw left few while along might close something
+      seem next hard open example begin life always those both paper together got group often run important until children side feet car
+      mile night walk white sea began grow took river four carry state once book hear stop without second later miss idea enough eat face
+      watch far really almost let above girl sometimes mountain cut young talk soon list song being leave family keyboard practice typing`)
+  },
+  /* 짧은 글 — 속담과 생활 문장(직접 씀) */
+  short: {
+    ko: `가는 말이 고와야 오는 말이 곱다.
+      낮말은 새가 듣고 밤말은 쥐가 듣는다.
+      백지장도 맞들면 낫다.
+      티끌 모아 태산.
+      천 리 길도 한 걸음부터.
+      세 살 버릇 여든까지 간다.
+      소 잃고 외양간 고친다.
+      원숭이도 나무에서 떨어진다.
+      돌다리도 두들겨 보고 건너라.
+      발 없는 말이 천 리 간다.
+      고래 싸움에 새우 등 터진다.
+      우물 안 개구리.
+      하늘이 무너져도 솟아날 구멍이 있다.
+      호랑이도 제 말 하면 온다.
+      등잔 밑이 어둡다.
+      콩 심은 데 콩 나고 팥 심은 데 팥 난다.
+      말 한마디로 천 냥 빚을 갚는다.
+      공든 탑이 무너지랴.
+      가랑비에 옷 젖는 줄 모른다.
+      개구리 올챙이 적 생각 못 한다.
+      꿩 먹고 알 먹는다.
+      누워서 떡 먹기.
+      닭 쫓던 개 지붕 쳐다본다.
+      벼는 익을수록 고개를 숙인다.
+      빈 수레가 요란하다.
+      아니 땐 굴뚝에 연기 날까.
+      열 번 찍어 안 넘어가는 나무 없다.
+      작은 고추가 더 맵다.
+      제 눈에 안경.
+      지렁이도 밟으면 꿈틀한다.
+      칼로 물 베기.
+      하룻강아지 범 무서운 줄 모른다.
+      금강산도 식후경.
+      그림의 떡.
+      남의 떡이 더 커 보인다.
+      바늘 도둑이 소도둑 된다.
+      방귀 뀐 놈이 성낸다.
+      사공이 많으면 배가 산으로 간다.
+      서당 개 삼 년이면 풍월을 읊는다.
+      식은 죽 먹기.
+      쇠뿔도 단김에 빼라.
+      윗물이 맑아야 아랫물이 맑다.
+      재주는 곰이 부리고 돈은 주인이 받는다.
+      찬물도 위아래가 있다.
+      친구 따라 강남 간다.
+      팔은 안으로 굽는다.
+      호랑이 굴에 가야 호랑이 새끼를 잡는다.
+      울며 겨자 먹기.
+      믿는 도끼에 발등 찍힌다.
+      될성부른 나무는 떡잎부터 알아본다.
+      오늘 할 일을 내일로 미루지 말자.
+      창문을 열어 아침 공기를 마셔 보세요.
+      물을 자주 마시면 몸이 가벼워집니다.
+      바른 자세로 앉으면 손목이 덜 아픕니다.
+      손가락은 기본 자리에 가볍게 올려 두세요.
+      화면을 보고 치면 손이 저절로 자리를 찾습니다.
+      천천히 정확하게 치는 것이 빨리 치는 지름길입니다.
+      버스 정류장에서 친구를 만나 함께 걸었다.
+      주말에는 가족과 함께 공원에 가기로 했다.
+      비가 그친 뒤 하늘에 커다란 무지개가 떴다.
+      점심으로 따뜻한 국수 한 그릇을 먹었습니다.
+      도서관에서 빌린 책을 이번 주까지 돌려줘야 한다.
+      회의는 오후 세 시에 이층 회의실에서 시작합니다.
+      첨부한 파일을 확인하시고 의견을 보내 주세요.
+      요청하신 자료를 정리해서 내일 오전까지 드리겠습니다.
+      늦어서 죄송합니다. 지금 바로 출발하겠습니다.
+      새해에는 하루에 십 분씩 타자 연습을 해 보자.
+      작은 습관이 모이면 큰 변화를 만든다.
+      고맙다는 말은 아낄수록 손해입니다.
+      겨울 밤하늘에는 오리온자리가 또렷하게 보인다.
+      따뜻한 코코아 한 잔이 마음까지 녹여 준다.
+      맑은 날 빨래를 널면 햇볕 냄새가 난다.
+      우리 동네 빵집은 아침 일곱 시에 문을 연다.
+      깜빡 잊고 우산을 두고 와서 비를 쫄딱 맞았다.
+      꽃게와 새우를 넣은 찌개가 보글보글 끓는다.
+      닭갈비를 먹고 볶음밥까지 싹싹 긁어 먹었다.
+      넓은 들판에 핀 꽃을 밟지 않게 조심하세요.
+      짧은 글도 여러 번 읽으면 뜻이 깊어진다.`.split('\n').map(s => s.trim()).filter(Boolean),
+    en: `The quick brown fox jumps over the lazy dog.
+      Pack my box with five dozen liquor jugs.
+      How vexingly quick daft zebras jump!
+      Sphinx of black quartz, judge my vow.
+      The five boxing wizards jump quickly.
+      Actions speak louder than words.
+      Practice makes perfect.
+      Better late than never.
+      Every cloud has a silver lining.
+      Don't judge a book by its cover.
+      Where there is a will, there is a way.
+      Time flies when you are having fun.
+      The early bird catches the worm.
+      Honesty is the best policy.
+      A journey of a thousand miles begins with a single step.
+      Rome was not built in a day.
+      Two heads are better than one.
+      When in Rome, do as the Romans do.
+      Slow and steady wins the race.
+      All that glitters is not gold.
+      An apple a day keeps the doctor away.
+      Knowledge is power.
+      Look before you leap.
+      No pain, no gain.
+      Laughter is the best medicine.
+      Birds of a feather flock together.
+      A friend in need is a friend indeed.
+      Easy come, easy go.
+      It is never too late to learn.
+      Good things come to those who wait.
+      Please keep your fingers on the home row.
+      Look at the screen, not at your hands.
+      Type slowly and accurately at first.
+      I will send you the file by tomorrow morning.
+      Thank you for your quick reply.
+      The meeting starts at three in the afternoon.
+      Could you check the attached document, please?
+      It was a sunny day, so we went to the park.
+      My favorite season is autumn because of the colors.
+      She drinks a cup of warm tea every evening.
+      We are going to visit our grandparents this weekend.
+      He forgot his umbrella and got caught in the rain.
+      Reading books opens a window to the world.
+      Small steps every day lead to big results.`.split('\n').map(s => s.trim()).filter(Boolean)
+  },
+  /* 긴 글 — 저작권이 끝난 작품 + 직접 쓴 글 */
+  long: {
+    ko: [
+      { id: 'anthem', t: '애국가', a: '1~4절', lines: ['동해 물과 백두산이 마르고 닳도록', '하느님이 보우하사 우리나라 만세', '무궁화 삼천리 화려 강산', '대한 사람 대한으로 길이 보전하세',
+        '남산 위에 저 소나무 철갑을 두른 듯', '바람 서리 불변함은 우리 기상일세', '무궁화 삼천리 화려 강산', '대한 사람 대한으로 길이 보전하세',
+        '가을 하늘 공활한데 높고 구름 없이', '밝은 달은 우리 가슴 일편단심일세', '무궁화 삼천리 화려 강산', '대한 사람 대한으로 길이 보전하세',
+        '이 기상과 이 맘으로 충성을 다하여', '괴로우나 즐거우나 나라 사랑하세', '무궁화 삼천리 화려 강산', '대한 사람 대한으로 길이 보전하세'] },
+      { id: 'seosi', t: '서시', a: '윤동주', lines: ['죽는 날까지 하늘을 우러러', '한 점 부끄럼이 없기를,', '잎새에 이는 바람에도', '나는 괴로워했다.', '별을 노래하는 마음으로',
+        '모든 죽어 가는 것을 사랑해야지', '그리고 나한테 주어진 길을', '걸어가야겠다.', '오늘 밤에도 별이 바람에 스치운다.'] },
+      { id: 'star', t: '별 헤는 밤 (앞부분)', a: '윤동주', lines: ['계절이 지나가는 하늘에는', '가을로 가득 차 있습니다.', '나는 아무 걱정도 없이', '가을 속의 별들을 다 헤일 듯합니다.',
+        '가슴속에 하나둘 새겨지는 별을', '이제 다 못 헤는 것은', '쉬이 아침이 오는 까닭이요,', '내일 밤이 남은 까닭이요,', '아직 나의 청춘이 다하지 않은 까닭입니다.',
+        '별 하나에 추억과', '별 하나에 사랑과', '별 하나에 쓸쓸함과', '별 하나에 동경과', '별 하나에 시와', '별 하나에 어머니, 어머니,'] },
+      { id: 'azalea', t: '진달래꽃', a: '김소월', lines: ['나 보기가 역겨워', '가실 때에는', '말없이 고이 보내 드리우리다.', '영변에 약산', '진달래꽃', '아름 따다 가실 길에 뿌리우리다.',
+        '가시는 걸음걸음', '놓인 그 꽃을', '사뿐히 즈려밟고 가시옵소서.', '나 보기가 역겨워', '가실 때에는', '죽어도 아니 눈물 흘리우리다.'] },
+      { id: 'river', t: '엄마야 누나야', a: '김소월', lines: ['엄마야 누나야 강변 살자', '뜰에는 반짝이는 금모래 빛', '뒷문 밖에는 갈잎의 노래', '엄마야 누나야 강변 살자'] },
+      { id: 'grape', t: '청포도', a: '이육사', lines: ['내 고장 칠월은', '청포도가 익어 가는 시절', '이 마을 전설이 주저리주저리 열리고', '먼 데 하늘이 꿈꾸며 알알이 들어와 박혀',
+        '하늘 밑 푸른 바다가 가슴을 열고', '흰 돛 단 배가 곱게 밀려서 오면', '내가 바라는 손님은 고달픈 몸으로', '청포를 입고 찾아온다고 했으니',
+        '내 그를 맞아 이 포도를 따 먹으면', '두 손은 함뿍 적셔도 좋으련', '아이야 우리 식탁엔 은쟁반에', '하이얀 모시 수건을 마련해 두렴'] },
+      { id: 'plain', t: '광야', a: '이육사', lines: ['까마득한 날에', '하늘이 처음 열리고', '어디 닭 우는 소리 들렸으랴', '모든 산맥들이', '바다를 연모해 휘달릴 때도', '차마 이곳을 범하던 못하였으리라',
+        '끊임없는 광음을', '부지런한 계절이 피어선 지고', '큰 강물이 비로소 길을 열었다', '지금 눈 내리고', '매화 향기 홀로 아득하니', '내 여기 가난한 노래의 씨를 뿌려라',
+        '다시 천고의 뒤에', '백마 타고 오는 초인이 있어', '이 광야에서 목 놓아 부르게 하리라'] },
+      { id: 'silence', t: '님의 침묵', a: '한용운', lines: ['님은 갔습니다. 아아, 사랑하는 나의 님은 갔습니다.', '푸른 산빛을 깨치고 단풍나무 숲을 향하여 난 작은 길을 걸어서,', '차마 떨치고 갔습니다.',
+        '황금의 꽃같이 굳고 빛나던 옛 맹세는', '차디찬 티끌이 되어서 한숨의 미풍에 날아갔습니다.', '날카로운 첫 키스의 추억은 나의 운명의 지침을 돌려놓고,', '뒷걸음쳐서 사라졌습니다.',
+        '나는 향기로운 님의 말소리에 귀먹고,', '꽃다운 님의 얼굴에 눈멀었습니다.', '우리는 만날 때에 떠날 것을 염려하는 것과 같이,', '떠날 때에 다시 만날 것을 믿습니다.',
+        '아아, 님은 갔지마는 나는 님을 보내지 아니하였습니다.', '제 곡조를 못 이기는 사랑의 노래는 님의 침묵을 휩싸고 돕니다.'] },
+      { id: 'buckwheat', t: '메밀꽃 필 무렵 (한 대목)', a: '이효석', lines: ['길은 지금 긴 산허리에 걸려 있다.', '밤중을 지난 무렵인지 죽은 듯이 고요한 속에서', '짐승 같은 달의 숨소리가 손에 잡힐 듯이 들리며,',
+        '콩포기와 옥수수 잎새가 한층 달에 푸르게 젖었다.', '산허리는 온통 메밀밭이어서 피기 시작한 꽃이', '소금을 뿌린 듯이 흐붓한 달빛에 숨이 막힐 지경이다.'] },
+      { id: 'lucky', t: '운수 좋은 날 (첫머리)', a: '현진건', lines: ['새침하게 흐린 품이 눈이 올 듯하더니', '눈은 아니 오고 얼다가 만 비가 추적추적 내리는 날이었다.',
+        '이날이야말로 동소문 안에서 인력거꾼 노릇을 하는 김 첨지에게는', '오래간만에도 닥친 운수 좋은 날이었다.'] },
+      { id: 'hangul', t: '한글은 어떻게 만들어졌을까', a: '설명 글', lines: ['한글은 세종 대왕이 1443년에 만들고 1446년에 펴낸 글자입니다.', '처음 이름은 백성을 가르치는 바른 소리라는 뜻의 훈민정음이었습니다.',
+        '자음은 소리를 낼 때 입과 혀의 모양을 본떠 만들었습니다.', '기역은 혀뿌리가 목구멍을 막는 모양이고, 니은은 혀끝이 윗잇몸에 닿는 모양입니다.',
+        '모음은 하늘과 땅과 사람을 뜻하는 점과 두 줄로 만들었습니다.', '이 몇 가지를 더하고 겹쳐서 수많은 소리를 적을 수 있습니다.',
+        '그래서 한글은 배우기 쉽고, 자판으로 치기도 쉬운 글자입니다.', '두벌식 자판은 왼손이 자음을, 오른손이 모음을 맡습니다.', '두 손이 번갈아 움직이니 리듬을 타기 좋습니다.'] },
+      { id: 'posture', t: '오래 쳐도 덜 지치는 자세', a: '설명 글', lines: ['의자에 엉덩이를 깊숙이 넣고 등을 등받이에 붙입니다.', '발바닥은 바닥에 평평하게 닿게 하고 무릎은 직각에 가깝게 둡니다.',
+        '팔꿈치는 몸 옆에 편하게 내려 두고 손목은 위로 꺾이지 않게 합니다.', '화면의 맨 윗줄이 눈높이와 같거나 조금 낮으면 목이 편합니다.',
+        '왼손 검지는 ㄹ 자리에, 오른손 검지는 ㅓ 자리에 올립니다.', '두 글쇠에 있는 작은 돌기를 손끝으로 느끼면 화면을 보면서도 자리를 찾을 수 있습니다.',
+        '한 시간에 한 번은 일어나 손목과 어깨를 천천히 돌려 줍니다.', '눈이 뻑뻑하면 먼 곳을 이십 초쯤 바라보며 쉬어 줍니다.'] }
+    ],
+    en: [
+      { id: 'gettysburg', t: 'Gettysburg Address', a: 'Abraham Lincoln', lines: ['Four score and seven years ago our fathers brought forth on this continent,',
+        'a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.',
+        'Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure.',
+        'We are met on a great battle-field of that war.', 'We have come to dedicate a portion of that field,',
+        'as a final resting place for those who here gave their lives that that nation might live.',
+        'It is altogether fitting and proper that we should do this.'] },
+      { id: 'sonnet18', t: 'Sonnet 18', a: 'William Shakespeare', lines: ["Shall I compare thee to a summer's day?", 'Thou art more lovely and more temperate:',
+        'Rough winds do shake the darling buds of May,', "And summer's lease hath all too short a date;", 'Sometime too hot the eye of heaven shines,',
+        'And often is his gold complexion dimm\'d;', 'And every fair from fair sometime declines,', "By chance or nature's changing course untrimm'd;",
+        'But thy eternal summer shall not fade,', "Nor lose possession of that fair thou ow'st;", "Nor shall Death brag thou wander'st in his shade,",
+        "When in eternal lines to time thou grow'st:", 'So long as men can breathe or eyes can see,', 'So long lives this, and this gives life to thee.'] },
+      { id: 'pride', t: 'Pride and Prejudice (opening)', a: 'Jane Austen', lines: ['It is a truth universally acknowledged,', 'that a single man in possession of a good fortune,',
+        'must be in want of a wife.'] },
+      { id: 'twocities', t: 'A Tale of Two Cities (opening)', a: 'Charles Dickens', lines: ['It was the best of times, it was the worst of times,', 'it was the age of wisdom, it was the age of foolishness,',
+        'it was the epoch of belief, it was the epoch of incredulity,', 'it was the season of Light, it was the season of Darkness,',
+        'it was the spring of hope, it was the winter of despair.'] },
+      { id: 'twinkle', t: 'The Star', a: 'Jane Taylor', lines: ['Twinkle, twinkle, little star,', 'How I wonder what you are!', 'Up above the world so high,', 'Like a diamond in the sky.',
+        'When the blazing sun is gone,', 'When he nothing shines upon,', 'Then you show your little light,', 'Twinkle, twinkle, all the night.'] },
+      { id: 'wind', t: 'The North Wind and the Sun', a: 'Aesop (retold)', lines: ['The North Wind and the Sun argued about which of them was stronger.',
+        'They saw a traveler walking down the road in a warm coat.', 'They agreed that whoever made him take off his coat would be the winner.',
+        'The North Wind blew as hard as he could, but the traveler only held his coat tighter.', 'Then the Sun came out and shone warmly on the road.',
+        'Soon the traveler felt hot, and he took off his coat.', 'Gentle kindness often works better than force.'] }
+    ]
+  }
+};
+
+/* ════════════════════════════════════════════════════════════
+   화면 키보드 — 다음에 누를 글쇠를 손가락 색으로 밝히고, 누른 글쇠를 잠깐 빛낸다
+   ════════════════════════════════════════════════════════════ */
+const KROWS = [
+  [['Backquote', '`', '', 1], ['Digit1', '1'], ['Digit2', '2'], ['Digit3', '3'], ['Digit4', '4'], ['Digit5', '5'], ['Digit6', '6'], ['Digit7', '7'], ['Digit8', '8'], ['Digit9', '9'], ['Digit0', '0'], ['Minus', '-'], ['Equal', '='], ['Backspace', '←', '', 2]],
+  [['Tab', 'Tab', '', 1.5], ['KeyQ', 'Q', 'ㅂ', 1, 'ㅃ'], ['KeyW', 'W', 'ㅈ', 1, 'ㅉ'], ['KeyE', 'E', 'ㄷ', 1, 'ㄸ'], ['KeyR', 'R', 'ㄱ', 1, 'ㄲ'], ['KeyT', 'T', 'ㅅ', 1, 'ㅆ'], ['KeyY', 'Y', 'ㅛ'], ['KeyU', 'U', 'ㅕ'], ['KeyI', 'I', 'ㅑ'], ['KeyO', 'O', 'ㅐ', 1, 'ㅒ'], ['KeyP', 'P', 'ㅔ', 1, 'ㅖ'], ['BracketLeft', '['], ['BracketRight', ']'], ['Backslash', '\\', '', 1.5]],
+  [['CapsLock', 'Caps', '', 1.8], ['KeyA', 'A', 'ㅁ'], ['KeyS', 'S', 'ㄴ'], ['KeyD', 'D', 'ㅇ'], ['KeyF', 'F', 'ㄹ'], ['KeyG', 'G', 'ㅎ'], ['KeyH', 'H', 'ㅗ'], ['KeyJ', 'J', 'ㅓ'], ['KeyK', 'K', 'ㅏ'], ['KeyL', 'L', 'ㅣ'], ['Semicolon', ';'], ['Quote', "'"], ['Enter', 'Enter', '', 2.2]],
+  [['ShiftLeft', 'Shift', '', 2.4], ['KeyZ', 'Z', 'ㅋ'], ['KeyX', 'X', 'ㅌ'], ['KeyC', 'C', 'ㅊ'], ['KeyV', 'V', 'ㅍ'], ['KeyB', 'B', 'ㅠ'], ['KeyN', 'N', 'ㅜ'], ['KeyM', 'M', 'ㅡ'], ['Comma', ','], ['Period', '.'], ['Slash', '/'], ['ShiftRight', 'Shift', '', 2.6]],
+  [['Space', '', '', 7]]
+];
+const KBD = {
+  el: null, keys: {}, lang: 'ko', showFinger: true,
+  init(el) {
+    this.el = el;
+    el.innerHTML = KROWS.map(r => '<div class="krow">' + r.map(([c, en, ko, w, sk]) => {
+      const f = FINGER[c];
+      return '<span class="key' + (w && w > 1 ? ' wide' : '') + (c === 'KeyF' || c === 'KeyJ' ? ' bump' : '') + '" data-c="' + c + '" style="--w:' + (w || 1) + (f != null ? ';--f:' + FINGER_COLOR[f] : '') + '">' +
+        (ko ? '<b class="ko">' + ko + (sk ? '<i>' + sk + '</i>' : '') + '</b>' : '') + '<b class="en">' + esc(en) + '</b></span>';
+    }).join('') + '</div>').join('');
+    el.querySelectorAll('.key').forEach(k => { this.keys[k.dataset.c] = k; });
+    this.setLang(this.lang);
+  },
+  setLang(l) { this.lang = l; if (this.el) this.el.classList.toggle('en-mode', l === 'en'); },
+  /* 다음 글쇠 — {k, s} 또는 'back'(지우기) 또는 null */
+  mark(nx) {
+    if (!this.el) return;
+    this.el.querySelectorAll('.nx,.nxs,.nxb').forEach(k => k.classList.remove('nx', 'nxs', 'nxb'));
+    if (nx === 'back') { this.keys.Backspace && this.keys.Backspace.classList.add('nxb'); return; }
+    if (!nx || !nx.k || !this.keys[nx.k]) return;
+    this.keys[nx.k].classList.add('nx');
+    if (nx.s) this.keys[shiftFor(nx.k)].classList.add('nxs');
+  },
+  flash(code) {
+    const k = this.keys[code];
+    if (!k) return;
+    k.classList.remove('pr'); void k.offsetWidth; k.classList.add('pr');
+    clearTimeout(k._t); k._t = setTimeout(() => k.classList.remove('pr'), 140);
+  },
+  /* 결과 — 자주 틀린 글쇠를 진하게 */
+  heat(el, miss) {
+    const max = Math.max(1, ...Object.values(miss));
+    el.querySelectorAll('.key').forEach(k => {
+      const n = miss[k.dataset.c] || 0;
+      k.style.setProperty('--h', n ? (0.18 + 0.72 * n / max).toFixed(2) : 0);
+      k.classList.toggle('hot', n > 0);
+      k.title = n ? n + '번 틀림' : '';
+    });
+  }
+};
+/* 손가락 안내 문구 — 「왼손 검지로 ㄹ」 */
+function fingerTip(nx) {
+  if (!nx || nx === 'back') return nx === 'back' ? '틀린 글자를 <b>← 지우기</b>로 지우고 다시 쳐 보세요' : '';
+  if (!nx.k) return '';
+  const f = FINGER[nx.k];
+  const lab = nx.k === 'Space' ? '띄어쓰기' : (nx.j && nx.j !== ' ' ? nx.j : nx.k.replace(/^Key|^Digit/, ''));
+  return (f != null ? '<i class="fdot" style="background:' + FINGER_COLOR[f] + '"></i>' + FINGER_NAME[f] + '로 ' : '') + '<b>' + esc(lab) + '</b>' +
+    (nx.s ? ' <span class="sh">+ ' + (shiftFor(nx.k) === 'ShiftRight' ? '오른쪽' : '왼쪽') + ' Shift</span>' : '');
+}
+
+/* ════════════════════════════════════════════════════════════
+   타자 연습 엔진
+   · 줄 하나를 입력칸에 치고 Enter(낱말은 띄어쓰기)로 넘긴다
+   · 한글은 조합 중인 마지막 글자를 틀렸다고 하지 않는다(composingOk)
+   · 타수 = 맞게 친 글자의 자판 누름 수 ÷ 분, 정확도 = 맞은 글자 ÷ 판정한 글자
+   · 10초 넘게 손을 놓으면 그 넘는 시간은 빼고 잰다(자리를 비운 시간까지 느리게 나오지 않게)
+   ════════════════════════════════════════════════════════════ */
+const IDLE_MS = 10000;
+const MODES = {
+  drill: { name: '자리 연습', ico: '⌨️' },
+  words: { name: '낱말 연습', ico: '🔤' },
+  short: { name: '짧은 글', ico: '✏️' },
+  long: { name: '긴 글', ico: '📜' },
+  game: { name: '풍선 게임', ico: '🎈' }
+};
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const TY = {
+  lang: 'ko', mode: 'short', drill: 'home', longId: 'seosi', cnt: 10, limit: 0,
+  lines: [], i: 0, composing: false, pendSubmit: false,
+  running: false, finished: false, t0: 0, paused: 0, lastT: 0, hidAt: 0,
+  okStrokes: 0, okChars: 0, judged: 0, miss: {}, wrong: {}, hist: [],
+  label() {
+    if (this.mode === 'drill') { const d = this.drillSet(); return '자리 연습 · ' + d.name; }
+    if (this.mode === 'long') { const t = this.longText(); return '긴 글 · ' + t.t; }
+    return MODES[this.mode].name;
+  },
+  drillSet() { return TX.drill[this.lang].find(d => d.id === this.drill) || TX.drill[this.lang][0]; },
+  longText() { return TX.long[this.lang].find(d => d.id === this.longId) || TX.long[this.lang][0]; },
+  /* 판 짜기 */
+  build() {
+    const L = this.lang;
+    if (this.mode === 'drill') {
+      const d = this.drillSet(), out = [];
+      for (let r = 0; r < this.cnt; r++) {
+        const row = [];
+        while (row.length < 8) {
+          const pool = (d.o.length && Math.random() < 0.3) ? d.o : d.n;
+          const c = pool[Math.floor(Math.random() * pool.length)];
+          if (row.length >= 2 && row[row.length - 1] === c && row[row.length - 2] === c) continue;
+          row.push(c);
+        }
+        out.push(row.join(' '));
+      }
+      this.lines = out;
+    } else if (this.mode === 'words') {
+      let w = TX.words[L];
+      if (L === 'en') w = w.filter(x => x.length >= 2);
+      this.lines = shuffle(w).slice(0, this.cnt * 2);
+    } else if (this.mode === 'short') {
+      this.lines = shuffle(TX.short[L]).slice(0, this.cnt);
+    } else if (this.mode === 'long') {
+      this.lines = this.longText().lines.slice();
+    } else this.lines = [];
+  },
+  reset(keepFocus) {
+    GAME.stop();
+    this.build();
+    this.i = 0; this.running = false; this.finished = false; this.t0 = 0; this.paused = 0; this.lastT = 0;
+    this.okStrokes = 0; this.okChars = 0; this.judged = 0; this.miss = {}; this.wrong = {}; this.hist = [];
+    this.pendSubmit = false;
+    const inp = $('tyIn');
+    inp.value = ''; inp.disabled = false;
+    inp.setAttribute('lang', this.lang === 'ko' ? 'ko' : 'en');
+    inp.placeholder = this.mode === 'words' ? '낱말을 치고 띄어쓰기' : '여기에 똑같이 치고 Enter';
+    $('typeCard').classList.toggle('game-on', this.mode === 'game');
+    $('typeCard').classList.toggle('words-on', this.mode === 'words');
+    RESULT.hide();
+    if (this.mode === 'game') { GAME.ready(); }
+    this.render(); this.stats();
+    if (keepFocus && this.mode !== 'game' && !coarse()) inp.focus({ preventScroll: true });
+  },
+  elapsed(now) {
+    if (!this.t0) return 0;
+    now = now || performance.now();
+    /* 마지막 입력 뒤 10초가 지나면 그 뒤는 세지 않는다 */
+    const end = Math.min(now, this.lastT + IDLE_MS);
+    return Math.max(0, end - this.t0 - this.paused);
+  },
+  start() {
+    if (this.running || this.finished) return;
+    this.running = true;
+    this.t0 = performance.now(); this.lastT = this.t0; this.paused = 0;
+    clearInterval(this.tk); this.tk = setInterval(() => this.tick(), 200);
+  },
+  tick() {
+    if (!this.running) return;
+    if (this.mode === 'long' && this.limit && this.elapsed() >= this.limit * 1000) { this.submit(true); this.finish(); return; }
+    this.stats();
+  },
+  /* 지금 줄에서 맞게 친 앞부분 — [맞은 글자 수, 그 자판 누름 수, 틀린 글자 있음] */
+  cur() {
+    const v = $('tyIn').value, t = this.lines[this.i] || '';
+    let ok = 0, st = 0, bad = false;
+    for (let k = 0; k < v.length; k++) {
+      const last = k === v.length - 1;
+      if (v[k] === t[k]) { if (!(last && this.composing)) { ok++; st += strokeCount(t[k]); } }
+      else if (last && composingOk(v[k], t[k], t[k + 1])) { /* 조합 중 */ }
+      else bad = true;
+    }
+    return [ok, st, bad];
+  },
+  stats() {
+    const ms = this.elapsed();
+    const [cOk, cSt] = this.cur();
+    const st = this.okStrokes + cSt;
+    const cpm = ms > 1500 ? Math.round(st / (ms / 60000)) : 0;
+    const acc = this.judged ? Math.round(this.okChars / this.judged * 1000) / 10 : 100;
+    $('stCpm').textContent = cpm;
+    $('stAcc').textContent = (this.judged ? acc : '-') + (this.judged ? '%' : '');
+    const total = this.lines.length || 1;
+    if (this.mode === 'long' && this.limit) {
+      const left = Math.max(0, this.limit - ms / 1000);
+      $('stTime').textContent = fmtClock(left);
+      $('stTimeL').textContent = '남은 시간';
+      $('tyBar').style.width = Math.min(100, ms / 10 / this.limit) + '%';
+    } else {
+      $('stTime').textContent = fmtClock(ms / 1000);
+      $('stTimeL').textContent = '시간';
+      $('tyBar').style.width = Math.min(100, this.i / total * 100) + '%';
+    }
+    $('stProg').textContent = this.mode === 'game' ? '-' : Math.min(this.i + 1, total) + ' / ' + total;
+    this.curCpm = cpm;
+  },
+  render() {
+    if (this.mode === 'game') return;
+    const t = this.lines[this.i] || '', v = $('tyIn').value;
+    let h = '';
+    for (let k = 0; k < t.length; k++) {
+      const c = t[k] === ' ' ? '<span class="sp"> </span>' : esc(t[k]);
+      let cls = 'r';
+      if (k < v.length) {
+        const last = k === v.length - 1;
+        if (v[k] === t[k] && !(last && this.composing)) cls = 'ok';
+        else if (last && composingOk(v[k], t[k], t[k + 1])) cls = 'cm';
+        else cls = 'bad';
+      } else if (k === v.length) cls = 'r car';
+      h += '<span class="' + cls + '">' + c + '</span>';
+    }
+    if (v.length > t.length) h += '<span class="xtra">' + esc(v.slice(t.length)) + '</span>';
+    if (v.length >= t.length) h += '<span class="r car end">⏎</span>';
+    $('tyNow').innerHTML = h;
+    if (this.mode === 'words') {
+      $('tyNext').innerHTML = this.lines.slice(this.i + 1, this.i + 5).map(esc).join('<i>·</i>');
+      $('tyPrev').innerHTML = this.hist.slice(-6).map(x => '<span class="' + (x.ok ? 'ok' : 'bad') + '">' + esc(x.t) + '</span>').join('');
+    } else {
+      $('tyNext').innerHTML = this.lines.slice(this.i + 1, this.i + (this.mode === 'long' ? 3 : 2)).map(s => '<div>' + esc(s) + '</div>').join('');
+      const p = this.hist[this.hist.length - 1];
+      $('tyPrev').innerHTML = p ? '<div class="' + (p.ok ? 'ok' : 'bad') + '">' + esc(p.y || '…') + '</div>' : '';
+    }
+    /* 다음 글쇠 */
+    const tk = keySeq(t), yk = keySeq(v);
+    let nx;
+    let pre = yk.length <= tk.length;
+    for (let k = 0; pre && k < yk.length; k++) if (yk[k].j !== tk[k].j) pre = false;
+    if (!pre) nx = v.length > t.length ? 'back' : 'back';
+    else if (yk.length >= tk.length) nx = { k: this.mode === 'words' ? 'Space' : 'Enter', s: false, j: this.mode === 'words' ? ' ' : '⏎' };
+    else nx = tk[yk.length];
+    KBD.mark(nx);
+    let tip = fingerTip(nx);
+    if (nx && nx.k === 'Enter') tip = '다 쳤어요 — <b>Enter</b>를 눌러 다음 줄로';
+    if (nx && nx.k === 'Space' && this.mode === 'words' && v.length >= t.length) tip = '<b>띄어쓰기</b>를 누르면 다음 낱말로';
+    if (looksWrongIme(v, t)) tip = '<b class="warnc">영문으로 쳐지고 있어요 — 한/영 키를 눌러 한글로 바꿔 주세요</b>';
+    else if (this.lang === 'en' && /[ㄱ-ㅣ가-힣]/.test(v)) tip = '<b class="warnc">한글로 쳐지고 있어요 — 한/영 키를 눌러 영문으로 바꿔 주세요</b>';
+    $('tyTip').innerHTML = tip;
+  },
+  onInput() {
+    if (this.finished || this.mode === 'game') return;
+    const inp = $('tyIn');
+    let v = inp.value;
+    if (v.indexOf('\n') >= 0) { inp.value = v = v.replace(/\n/g, ''); this.submit(); return; }
+    if (!this.running && v) this.start();
+    const now = performance.now();
+    if (this.lastT && now - this.lastT > IDLE_MS) this.paused += now - this.lastT - IDLE_MS;
+    this.lastT = now;
+    const t = this.lines[this.i] || '';
+    if (this.mode === 'words') {
+      if (/\s$/.test(v)) { inp.value = v.trim(); if (inp.value) this.submit(); else inp.value = ''; return; }
+    } else if (/ $/.test(v) && v.length > t.length && !this.composing) { inp.value = v.replace(/ +$/, ''); this.submit(); return; }
+    this.render(); this.stats();
+  },
+  /* 줄 끝내기 — part 가 참이면 시간이 다 되어 친 데까지만 판정한다 */
+  submit(part) {
+    if (this.finished) return;
+    const inp = $('tyIn'), v = inp.value.replace(/\s+$/, ''), t = this.lines[this.i] || '';
+    if (!v && !part) return;
+    if (!this.running) this.start();
+    const n = part ? Math.min(v.length, t.length) : Math.max(v.length, t.length);
+    let ok = 0;
+    for (let k = 0; k < n; k++) {
+      if (v[k] === t[k]) { ok++; this.okStrokes += strokeCount(t[k]); continue; }
+      if (k >= t.length) { this.miss.Backspace = (this.miss.Backspace || 0) + 1; continue; }   /* 더 친 글자 */
+      const ts = strokes(t[k]), ys = v[k] ? strokes(v[k]) : [];
+      let x = 0; while (x < ts.length && ts[x] === ys[x]) x++;
+      const key = JAMO_KEY[ts[Math.min(x, ts.length - 1)]] || CH_KEY[ts[Math.min(x, ts.length - 1)]];
+      if (key) this.miss[key[0]] = (this.miss[key[0]] || 0) + 1;
+      if (t[k] !== ' ') this.wrong[t[k]] = (this.wrong[t[k]] || 0) + 1;
+    }
+    this.okChars += ok; this.judged += n;
+    this.hist.push({ t: t, y: v, ok: ok === n && v.length === t.length });
+    SND.line(ok === n);
+    inp.value = ''; this.composing = false;
+    this.i++;
+    if (part) return;
+    if (this.i >= this.lines.length) { this.finish(); return; }
+    this.render(); this.stats();
+  },
+  finish() {
+    if (this.finished) return;
+    this.finished = true; this.running = false; clearInterval(this.tk);
+    const ms = this.elapsed();
+    $('tyIn').disabled = true; $('tyIn').blur();
+    this.stats(); KBD.mark(null); $('tyTip').innerHTML = '끝! 아래 결과를 확인하세요 — <b>↺ 다시 시작</b>으로 한 번 더';
+    const sec = Math.max(1, Math.round(ms / 1000));
+    const cpm = Math.round(this.okStrokes / Math.max(ms, 1000) * 60000);
+    const acc = this.judged ? Math.round(this.okChars / this.judged * 1000) / 10 : 0;
+    RESULT.show({ lang: this.lang, mode: this.mode, sub: this.mode === 'drill' ? this.drill : this.mode === 'long' ? this.longId : '', label: this.label(),
+      cpm, acc, sec, chars: this.okChars, judged: this.judged, miss: this.miss, wrong: this.wrong });
+  },
+  onKey(e) {
+    if (this.mode === 'game') return;
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (e.isComposing || e.keyCode === 229) { this.pendSubmit = true; setTimeout(() => { if (this.pendSubmit) { this.pendSubmit = false; this.composing = false; this.submit(); } }, 30); return; }
+      this.submit();
+    }
+  }
+};
+/* 타자 소리 — 아주 짧은 잡음 딸깍(켜 두었을 때만) */
+const SND = {
+  on: false, ac: null,
+  ensure() { if (!this.on) return null; try { if (!this.ac) this.ac = new (window.AudioContext || window.webkitAudioContext)(); if (this.ac.state === 'suspended') this.ac.resume(); } catch (e) { this.ac = null; } return this.ac; },
+  blip(f, d, g) {
+    const ac = this.ensure(); if (!ac) return;
+    const t = ac.currentTime, n = Math.floor(ac.sampleRate * d), b = ac.createBuffer(1, n, ac.sampleRate), x = b.getChannelData(0);
+    for (let i = 0; i < n; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 6);
+    const s = ac.createBufferSource(), bp = ac.createBiquadFilter(), gn = ac.createGain();
+    s.buffer = b; bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 1.2; gn.gain.value = g;
+    s.connect(bp); bp.connect(gn); gn.connect(ac.destination); s.start(t);
+  },
+  key() { this.blip(2400 + Math.random() * 600, 0.035, 0.55); },
+  line(ok) { if (ok) this.blip(1200, 0.08, 0.5); else this.blip(300, 0.09, 0.6); }
+};
+
+/* ════════════════════════════════════════════════════════════
+   풍선 게임 — 아래에서 떠오르는 풍선의 낱말을 치고 Enter(또는 띄어쓰기)로 터뜨린다
+   · 풍선이 위로 빠져나가면 하트 하나를 잃고, 다섯 개를 다 잃으면 끝
+   · 열 개를 터뜨릴 때마다 단계가 올라 더 빨리, 더 자주 떠오른다
+   ════════════════════════════════════════════════════════════ */
+const BAL_COLORS = ['#f43f5e', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'];
+const GAME = {
+  on: false, over: false, b: [], lives: 5, score: 0, pops: 0, lvl: 1, strokes: 0, typed: 0, okWords: 0,
+  t0: 0, last: 0, spawnT: 0, raf: 0, paused: false, seq: 0,
+  words() {
+    const L = TY.lang;
+    return L === 'ko' ? TX.words.ko.filter(w => w.length <= 4) : TX.words.en.filter(w => w.length >= 3 && w.length <= 8);
+  },
+  field() { return $('gameField'); },
+  ready() {
+    this.stop();
+    this.over = false;
+    this.field().innerHTML = '';
+    $('gameOv').classList.remove('hide');
+    $('gameOvT').textContent = '🎈 풍선 게임';
+    $('gameOvD').innerHTML = '떠오르는 풍선의 낱말을 치고 <b>Enter</b>(또는 띄어쓰기)를 누르면 터져요.<br>풍선이 위로 빠져나가면 하트를 하나 잃어요.';
+    $('gameGo').textContent = '▶ 시작';
+    const best = +(lsGet('gbest_' + TY.lang) || 0);
+    $('gameBest').textContent = best ? '최고 점수 ' + best.toLocaleString() + '점' : '';
+    $('gameIn').value = ''; $('gameIn').disabled = true;
+    this.hud();
+  },
+  start() {
+    this.stop();
+    this.on = true; this.over = false; this.b = []; this.lives = 5; this.score = 0; this.pops = 0; this.lvl = 1; this.strokes = 0; this.typed = 0; this.okWords = 0;
+    this.pool = shuffle(this.words()); this.pi = 0;
+    this.field().innerHTML = '';
+    $('gameOv').classList.add('hide');
+    const gi = $('gameIn'); gi.disabled = false; gi.value = '';
+    gi.setAttribute('lang', TY.lang === 'ko' ? 'ko' : 'en');
+    gi.focus({ preventScroll: true });
+    if (coarse()) setTimeout(() => $('gameWrap').scrollIntoView({ block: 'start', behavior: 'smooth' }), 250);
+    this.t0 = performance.now(); this.last = this.t0; this.spawnT = 0; this.paused = false;
+    this.spawn();
+    this.raf = requestAnimationFrame(t => this.loop(t));
+    this.hud();
+  },
+  stop() { this.on = false; cancelAnimationFrame(this.raf); },
+  spd() { return 26 + this.lvl * 7; },           /* 초당 픽셀 */
+  gap() { return Math.max(0.85, 2.6 - this.lvl * 0.18); },  /* 풍선 사이 초 */
+  spawn() {
+    const f = this.field(), W = f.clientWidth, H = f.clientHeight;
+    const w = this.pool[this.pi++ % this.pool.length];
+    const el = document.createElement('div');
+    el.className = 'bal';
+    const col = BAL_COLORS[this.seq++ % BAL_COLORS.length];
+    el.style.setProperty('--bc', col);
+    el.innerHTML = '<i class="bb"></i><i class="bs"></i><span class="bw">' + esc(w) + '</span>';
+    f.appendChild(el);
+    const bw = Math.max(70, el.querySelector('.bw').offsetWidth + 10);
+    /* 겹치지 않게 — 방금 띄운 풍선들과 가로로 떨어진 자리를 고른다 */
+    let x = 0, tries = 0;
+    do { x = 6 + Math.random() * Math.max(10, W - bw - 12); tries++; }
+    while (tries < 12 && this.b.some(o => o.y > H - 160 && Math.abs(o.x - x) < bw));
+    const o = { w, el, x, y: H + 10, v: this.spd() * (0.85 + Math.random() * 0.3), wob: Math.random() * 6.28 };
+    el.style.left = x + 'px';
+    this.b.push(o);
+  },
+  loop(t) {
+    if (!this.on) return;
+    let dt = (t - this.last) / 1000; this.last = t;
+    if (this.paused || dt > 0.5) dt = 0;   /* 탭을 떠났다 오면 한 번에 몰아 움직이지 않게 */
+    this.spawnT += dt;
+    if (this.spawnT >= this.gap()) { this.spawnT = 0; this.spawn(); }
+    for (const o of this.b.slice()) {
+      o.y -= o.v * dt; o.wob += dt * 2;
+      o.el.style.transform = 'translate(' + (Math.sin(o.wob) * 4).toFixed(1) + 'px,' + o.y.toFixed(1) + 'px)';
+      if (o.y < -70) { this.miss(o); }
+    }
+    if (this.on) this.raf = requestAnimationFrame(tt => this.loop(tt));
+  },
+  miss(o) {
+    this.b.splice(this.b.indexOf(o), 1); o.el.remove();
+    this.lives--;
+    const f = this.field(); f.classList.remove('hurt'); void f.offsetWidth; f.classList.add('hurt');
+    SND.line(false);
+    this.hud();
+    if (this.lives <= 0) this.end();
+  },
+  /* 친 낱말과 같은 풍선 가운데 가장 높이 올라간(급한) 것부터 터뜨린다 */
+  shoot(w) {
+    if (!this.on) return;
+    w = w.trim(); if (!w) return;
+    this.typed += textStrokes(w);
+    const hit = this.b.filter(o => o.w === w).sort((a, b) => a.y - b.y)[0];
+    if (!hit) { const gi = $('gameIn'); gi.classList.remove('shake'); void gi.offsetWidth; gi.classList.add('shake'); SND.line(false); return; }
+    const st = textStrokes(w);
+    this.strokes += st; this.pops++; this.okWords++;
+    const H = this.field().clientHeight;
+    const gain = Math.round(st * 10 * (1 + this.lvl * 0.25) * (hit.y < H * 0.3 ? 1.5 : 1));
+    this.score += gain;
+    this.b.splice(this.b.indexOf(hit), 1);
+    hit.el.classList.add('pop');
+    const fx = document.createElement('div'); fx.className = 'gain'; fx.textContent = '+' + gain;
+    fx.style.left = (hit.x + 10) + 'px'; fx.style.top = Math.max(0, hit.y) + 'px';
+    this.field().appendChild(fx);
+    setTimeout(() => { hit.el.remove(); fx.remove(); }, 520);
+    SND.line(true);
+    if (this.pops % 10 === 0) { this.lvl++; toast('🎈 ' + this.lvl + '단계 — 풍선이 더 빨라져요', 1600); }
+    this.hud();
+  },
+  hud() {
+    $('gHearts').textContent = '♥'.repeat(Math.max(0, this.lives)) + '♡'.repeat(Math.max(0, 5 - this.lives));
+    $('gScore').textContent = this.score.toLocaleString();
+    $('gLvl').textContent = this.lvl;
+    $('gPops').textContent = this.pops;
+  },
+  end() {
+    this.stop(); this.over = true;
+    const ms = performance.now() - this.t0;
+    $('gameIn').disabled = true; $('gameIn').blur();
+    this.b.forEach(o => o.el.classList.add('fade'));
+    const key = 'gbest_' + TY.lang, best = +(lsGet(key) || 0), nb = this.score > best;
+    if (nb) lsSet(key, String(this.score));
+    $('gameOv').classList.remove('hide');
+    $('gameOvT').textContent = nb ? '🏆 새 최고 점수!' : '게임 끝';
+    $('gameOvD').innerHTML = '<b class="big">' + this.score.toLocaleString() + '점</b><br>풍선 ' + this.pops + '개 · ' + this.lvl + '단계 · ' + fmtClock(ms / 1000);
+    $('gameGo').textContent = '↺ 다시 하기';
+    $('gameBest').textContent = '최고 점수 ' + Math.max(best, this.score).toLocaleString() + '점';
+    const cpm = Math.round(this.strokes / Math.max(ms, 1000) * 60000);
+    const acc = this.typed ? Math.round(this.strokes / this.typed * 1000) / 10 : 0;
+    RESULT.show({ lang: TY.lang, mode: 'game', sub: '', label: '풍선 게임', cpm, acc, sec: Math.round(ms / 1000), chars: this.pops, judged: this.pops,
+      miss: {}, wrong: {}, score: this.score, lvl: this.lvl, pops: this.pops }, true);
+  }
+};
+
+/* ════════════════════════════════════════════════════════════
+   결과 · 기록 · 결과 그림(PNG) · 기록 링크(#r=)
+   ════════════════════════════════════════════════════════════ */
+const LEVELS = [[0, '🌱', '새싹', '자리부터 차근차근'], [100, '🐢', '거북이', '느려도 꾸준히'], [200, '🐇', '토끼', '일상에서 불편 없는 속도'],
+  [300, '🐎', '말', '사무 일에 넉넉한 속도'], [400, '🐆', '치타', '손이 생각을 따라가는 속도'], [550, '🚀', '로켓', '타자 고수']];
+const levelOf = cpm => { let l = LEVELS[0]; for (const x of LEVELS) if (cpm >= x[0]) l = x; return l; };
+function stamp() { const d = new Date(), p = n => String(n).padStart(2, '0'); return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes()); }
+function saveBlob(blob, name) {
+  if (IA.on) { downloadInApp(blob, name); return; }
+  const a = document.createElement('a'), u = URL.createObjectURL(blob);
+  a.href = u; a.download = name; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 4000);
+}
+function copyText(text, msg) {
+  const done = () => toast(msg, 3600);
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done)); return; } } catch (e) { /* 아래로 */ }
+  fallbackCopy(text, done);
+}
+const REC = {
+  list() { try { return JSON.parse(lsGet('rec') || '[]'); } catch (e) { return []; } },
+  add(r) { const l = this.list(); l.push(r); while (l.length > 300) l.shift(); lsSet('rec', JSON.stringify(l)); },
+  best(lang, mode) { let b = null; for (const r of this.list()) if (r.l === lang && r.m === mode && (!b || r.c > b.c)) b = r; return b; }
+};
+const RESULT = {
+  last: null, challenge: null,
+  hide() { $('resCard').classList.add('hide'); },
+  show(r, fromGame) {
+    const prev = REC.best(r.lang, r.mode);
+    /* 사람 손으로는 1,600타를 넘기기 어렵다 — 붙여넣기·자동 입력 기록은 넣지 않는다 */
+    const human = r.cpm <= 1600;
+    const valid = r.judged >= 3 && r.sec >= 3 && human;
+    if (valid) REC.add({ d: Date.now(), l: r.lang, m: r.mode, s: r.sub, c: r.cpm, a: r.acc, t: r.sec, g: r.score || 0 });
+    this.last = r;
+    const lv = levelOf(r.cpm);
+    $('resLvIco').textContent = lv[1];
+    $('resCpm').textContent = r.cpm;
+    $('resUnit').textContent = '타/분';
+    $('resLv').textContent = lv[2];
+    $('resLvD').textContent = lv[3];
+    $('resLabel').textContent = (r.lang === 'ko' ? '한글' : '영문') + ' · ' + r.label;
+    $('resAcc').textContent = r.acc + '%';
+    $('resTime').textContent = fmtClock(r.sec);
+    $('resChars').textContent = r.mode === 'game' ? r.pops + '개' : r.chars + '자';
+    $('resCharsL').textContent = r.mode === 'game' ? '터뜨린 풍선' : '맞게 친 글자';
+    $('resWpm').textContent = r.lang === 'en' ? Math.round(r.cpm / 5) + ' WPM' : '';
+    /* 지난 최고와 견주기 */
+    let msg = '';
+    if (!human) msg = '사람 손으로 치기 어려운 속도라 기록에는 넣지 않았어요. 자동 입력 도구를 쓰지 않았는지 확인해 주세요.';
+    else if (!valid) msg = '너무 짧게 쳐서 기록에는 넣지 않았어요.';
+    else if (!prev) msg = '첫 기록이에요! 같은 연습을 다시 하면 늘어난 만큼 보여 드려요.';
+    else if (r.cpm > prev.c) msg = '🎉 최고 기록 경신! 지난 최고 ' + prev.c + '타보다 <b>' + (r.cpm - prev.c) + '타</b> 빨라졌어요.';
+    else msg = '이 연습 최고 기록은 <b>' + prev.c + '타</b>예요. ' + (prev.c - r.cpm <= 15 ? '거의 다 왔어요!' : '조금만 더!');
+    if (this.challenge && this.challenge.l === r.lang && this.challenge.m === r.mode) {
+      const d = r.cpm - this.challenge.c;
+      msg += '<br>받은 기록 ' + this.challenge.c + '타보다 ' + (d >= 0 ? '<b>' + d + '타 빨라요</b> 🏆' : '<b>' + (-d) + '타</b> 느려요 — 한 번 더!');
+    }
+    if (r.acc && r.acc < 90 && r.mode !== 'game') msg += '<br>정확도가 90%보다 낮아요. 속도를 조금 늦추고 <b>틀리지 않게</b> 치면 타수가 더 빨리 늘어요.';
+    $('resMsg').innerHTML = msg;
+    /* 자주 틀린 글쇠·글자 */
+    const mk = Object.keys(r.miss || {}).filter(k => k !== 'Backspace' && k !== 'Space').sort((a, b) => r.miss[b] - r.miss[a]);
+    const wr = Object.keys(r.wrong || {}).sort((a, b) => r.wrong[b] - r.wrong[a]).slice(0, 8);
+    $('resMissBox').classList.toggle('hide', !mk.length);
+    if (mk.length) {
+      $('resKbd').classList.toggle('en-mode', r.lang === 'en');
+      KBD.heat($('resKbd'), r.miss);
+      const top = mk.slice(0, 3).map(k => { const f = FINGER[k]; return '<b>' + esc(keyLabel(k, r.lang)) + '</b>(' + (f != null ? FINGER_NAME[f] : '') + ') ' + r.miss[k] + '번'; });
+      $('resMissTxt').innerHTML = '자주 틀린 글쇠: ' + top.join(' · ');
+      $('resWrong').innerHTML = wr.length ? '틀린 글자: ' + wr.map(c => '<span class="wc">' + esc(c) + '<i>' + r.wrong[c] + '</i></span>').join('') : '';
+    }
+    $('btnResNext').classList.toggle('hide', fromGame || !(r.mode === 'drill' || r.mode === 'long'));
+    $('resCard').classList.remove('hide');
+    RECVIEW.draw();
+    setTimeout(() => $('resCard').scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    AD.sync();
+  },
+  link() {
+    const r = this.last; if (!r) return;
+    const code = [r.lang, r.mode, r.cpm, Math.round(r.acc * 10), r.sec, r.score || 0].join('.');
+    copyText(location.origin + location.pathname + '#r=' + code, '기록 링크를 복사했어요. 친구에게 보내면 같은 연습으로 도전할 수 있어요.');
+  },
+  /* 결과 그림 — 1080×1080 (사이트 주소는 그림에 넣지 않는다) */
+  png() {
+    const r = this.last; if (!r) return;
+    const S = 1080, cv = document.createElement('canvas'); cv.width = cv.height = S;
+    const g = cv.getContext('2d'), lv = levelOf(r.cpm);
+    const F = (w, s) => w + ' ' + s + 'px "Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+    const grd = g.createLinearGradient(0, 0, S, S); grd.addColorStop(0, '#ecfeff'); grd.addColorStop(1, '#e0e7ff');
+    g.fillStyle = grd; g.fillRect(0, 0, S, S);
+    /* 키보드 무늬 */
+    g.globalAlpha = 0.07; g.fillStyle = '#1e3a8a';
+    for (let y = 0; y < 5; y++) for (let x = 0; x < 12; x++) { g.beginPath(); g.roundRect(40 + x * 86 + (y % 2) * 30, 720 + y * 70, 74, 58, 10); g.fill(); }
+    g.globalAlpha = 1;
+    g.fillStyle = '#fff'; g.beginPath(); g.roundRect(70, 70, S - 140, 600, 44); g.fill();
+    g.textAlign = 'center'; g.fillStyle = '#475569'; g.font = F('700', 40);
+    g.fillText((r.lang === 'ko' ? '한글' : '영문') + ' 타자 연습 · ' + r.label, S / 2, 160);
+    g.font = F('400', 110); g.fillText(lv[1], S / 2, 285);
+    const num = String(r.cpm);
+    g.font = F('900', 170); const nw = g.measureText(num).width;
+    g.font = F('800', 58); const uw = g.measureText('타').width;
+    const x0 = S / 2 - (nw + 12 + uw) / 2;
+    g.textAlign = 'left'; g.fillStyle = '#0f172a'; g.font = F('900', 170); g.fillText(num, x0, 460);
+    g.fillStyle = '#0e7490'; g.font = F('800', 58); g.fillText('타', x0 + nw + 12, 460);
+    g.textAlign = 'center'; g.fillStyle = '#4f46e5'; g.font = F('800', 50); g.fillText(lv[2] + ' 단계' + (r.lang === 'en' ? ' · ' + Math.round(r.cpm / 5) + ' WPM' : ''), S / 2, 535);
+    g.fillStyle = '#475569'; g.font = F('700', 38);
+    g.fillText('정확도 ' + r.acc + '%   ·   ' + fmtClock(r.sec) + (r.mode === 'game' ? '   ·   ' + (r.score || 0).toLocaleString() + '점' : ''), S / 2, 596);
+    const d = new Date();
+    g.fillStyle = '#64748b'; g.font = F('700', 32); g.fillText(d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '. 기록', S / 2, 646);
+    cv.toBlob(b => {
+      if (!b) { toast('그림을 만들지 못했어요.', 3000); return; }
+      saveBlob(b, 'typing_' + stamp() + '.png');
+      DONE.show('결과 그림을 저장했어요 — ' + r.cpm + '타 · 정확도 ' + r.acc + '%.', ['휴대폰은 <b>내 파일 → 다운로드</b>(아이폰은 <b>파일 앱</b>)에서 찾을 수 있어요.', '카톡·단체방에 올려 친구와 겨뤄 보세요. 「기록 링크 복사」를 같이 보내면 받은 사람이 같은 연습으로 바로 도전해요.']);
+    }, 'image/png');
+  }
+};
+function keyLabel(code, lang) {
+  if (lang === 'ko') { for (const j in JAMO_KEY) if (JAMO_KEY[j][0] === code && !JAMO_KEY[j][1]) return j; }
+  const m = /^Key(.)$|^Digit(.)$/.exec(code);
+  if (m) return (m[1] || m[2]).toLowerCase();
+  return { Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/', Minus: '-', Equal: '=' }[code] || code;
+}
+/* 기록 카드 — 최근 기록 목록과 최근 20번 타수 그래프 */
+const RECVIEW = {
+  draw() {
+    const all = REC.list(), L = TY.lang;
+    const mine = all.filter(r => r.l === L).slice(-8).reverse();
+    $('recList').innerHTML = mine.length ? mine.map(r => {
+      const d = new Date(r.d), lab = r.m === 'drill' ? '자리 연습' : MODES[r.m] ? MODES[r.m].name : r.m;
+      return '<li><span class="rd">' + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + '</span><span class="rm">' + lab + '</span><b>' + r.c + '타</b><span class="ra">' + r.a + '%</span></li>';
+    }).join('') : '<li class="empty">아직 기록이 없어요. 연습을 한 번 끝내면 여기에 쌓여요.</li>';
+    const bests = Object.keys(MODES).map(m => { const b = REC.best(L, m); return b ? '<span class="bst">' + MODES[m].ico + ' ' + MODES[m].name + ' <b>' + b.c + '타</b></span>' : ''; }).join('');
+    $('recBest').innerHTML = bests;
+    $('recDel').disabled = !all.length;
+    /* 그래프 */
+    const pts = all.filter(r => r.l === L && r.m !== 'game').slice(-20);
+    const cv = $('recCv'), dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 380, H = 120;
+    cv.width = W * dpr; cv.height = H * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
+    g.clearRect(0, 0, W, H);
+    const dark = matchMedia('(prefers-color-scheme:dark)').matches;
+    g.strokeStyle = dark ? '#28304a' : '#e2e8f0'; g.lineWidth = 1;
+    for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(0, k * H / 4); g.lineTo(W, k * H / 4); g.stroke(); }
+    if (pts.length < 2) { g.fillStyle = dark ? '#a7b0c9' : '#64748b'; g.font = '600 12px sans-serif'; g.textAlign = 'center'; g.fillText('기록이 두 번 넘게 쌓이면 그래프가 그려져요', W / 2, H / 2 + 4); return; }
+    const mx = Math.max(100, ...pts.map(p => p.c)) * 1.15;
+    const X = i => 14 + i * (W - 28) / (pts.length - 1), Y = c => H - 10 - c / mx * (H - 24);
+    g.strokeStyle = dark ? '#67e8f9' : '#0891b2'; g.lineWidth = 2.5; g.lineJoin = 'round';
+    g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(i), Y(p.c)) : g.moveTo(X(i), Y(p.c))); g.stroke();
+    g.fillStyle = g.strokeStyle; pts.forEach((p, i) => { g.beginPath(); g.arc(X(i), Y(p.c), 3.2, 0, 7); g.fill(); });
+    const lp = pts[pts.length - 1];
+    g.font = '800 12px sans-serif'; g.textAlign = 'right'; g.fillStyle = dark ? '#e9edf8' : '#0f172a';
+    g.fillText(lp.c + '타', W - 4, Math.max(12, Y(lp.c) - 8));
+  }
+};
+
+/* ════════════════════════════════════════════════════════════
+   인앱 브라우저 (네이버·카카오톡 앱 안에서 열었을 때)
+
+   앱 안 화면은 OS 가 주는 WebView 인데 내려받기 기능이 없다. blob: 주소를 넘기면
+   아무 일도 일어나지 않고 끝난다(카카오 공식 안내: a[download] 는 안드로이드만,
+   iOS 는 data: 주소 방식). 서버가 없는 도구라 응답 헤더로 내려줄 수도 없다.
+     ① 저장은 blob: 대신 data: 주소로 시도한다
+     ② 시작하기 전에 창을 띄워 브라우저를 옮기게 한다 — 다 쓰고 나서 옮기면
+        내용을 다시 써야 한다(내용은 그 탭에만 보관)
+     ③ 아이폰은 사파리를 강제로 열 수 없어 주소 복사 + 메뉴 안내로 간다
+   ════════════════════════════════════════════════════════════ */
+const UA = navigator.userAgent || '';
+const IA = {
+  naver: /NAVER\(inapp/i.test(UA),
+  kakao: /KAKAOTALK/i.test(UA),
+  line: /\bLine\//i.test(UA),
+  ios: /iPhone|iPad|iPod/i.test(UA),
+  android: /Android/i.test(UA)
+};
+IA.on = IA.naver || IA.kakao || IA.line ||
+  /Instagram|FBAN|FBAV|FB_IAB|DaumApps|everytimeApp|band\/|KAKAOSTORY/i.test(UA) ||
+  (IA.android && /;\s*wv\)/i.test(UA));   /* 안드로이드 WebView 표시 */
+
+/* 다른 브라우저로 넘기기. 앱마다 길이 달라 순서대로 고른다 */
+function externalUrl() {
+  const url = location.href;
+  if (IA.kakao) return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+  if (IA.line) return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'openExternalBrowser=1';
+  /* 안드로이드는 크롬을 직접 연다. 크롬이 없으면 fallback 주소로 되돌아온다 */
+  if (IA.android) return 'intent://' + url.replace(/^https?:\/\//i, '') +
+    '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+  return '';          /* 아이폰은 사파리를 강제로 열 수 없다 */
+}
+function copyAddr(guide) {
+  const url = location.href;
+  const done = () => toast(guide ? '주소를 복사했습니다. 사파리를 열고 붙여 넣거나, 오른쪽 아래 메뉴에서 「다른 브라우저로 열기」를 누르세요.' : '주소를 복사했습니다.', 5200);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, () => fallbackCopy(url, done)); return; }
+  } catch (e) { /* 아래로 */ }
+  fallbackCopy(url, done);
+}
+function fallbackCopy(text, done) {
+  const t = document.createElement('textarea');
+  t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+  try { document.execCommand('copy'); done(); } catch (e) { toast('주소를 길게 눌러 복사해 주세요.', 4200); }
+  t.remove();
+}
+/* 앱 안에서는 blob: 이 통하지 않아 data: 주소로 바꿔 넘긴다.
+   data: 는 문자열이라 너무 크면 앱이 통째로 거부한다 — 그림은 작지만 상한은 남겨 둔다 */
+function downloadInApp(blob, name) {
+  const how = () => '위쪽 「' + $('iaGo').textContent + '」를 눌러 주세요.';
+  if (blob.size > 10 * 1024 * 1024) { toast('앱 안에서는 10MB가 넘는 파일을 저장할 수 없습니다. ' + how(), 5600); return; }
+  const go = href => {
+    const a = document.createElement('a');
+    a.href = href; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  const fr = new FileReader();
+  fr.onload = () => { try { go(fr.result); } catch (e) { /* 안내로 넘어간다 */ } };
+  fr.onerror = () => toast('앱 안에서는 저장이 막혀 있습니다. ' + how(), 5200);
+  fr.readAsDataURL(blob);
+}
+/* 앱 안에서 열렸으면 작성을 막고 창을 띄운다.
+   띠만 띄워 두면 다 채운 뒤에야 저장이 안 되는 걸 알게 되는데,
+   입력은 그 탭에만 있어서 브라우저를 옮기는 순간 처음부터 다시 써야 한다 */
+function initInApp() {
+  if (!IA.on) return;
+  const app = IA.naver ? '네이버 앱' : IA.kakao ? '카카오톡' : IA.line ? '라인' : '앱';
+  const copyOnly = IA.ios && !IA.kakao && !IA.line;   /* 아이폰은 사파리를 강제로 열 수 없다 */
+  /* 카카오·라인은 앱의 자체 통로(kakaotalk:// · openExternalBrowser)로 기본 브라우저가 열린다.
+     크롬을 콕 집어 여는 것은 안드로이드 intent:// 뿐이라 단추 문구와 순서를 나눈다 */
+  const chromeIntent = IA.android && !IA.kakao && !IA.line;
+
+  document.body.classList.add('inapp');
+  $('iaMsg').textContent = app + ' 안에서는 결과 그림 저장이 안 될 수 있어요.';
+  $('doneInapp').classList.remove('hide');
+
+  $('iaDesc').innerHTML = '<b>' + app + '</b> 안에서 열렸습니다. 이 화면에서는 ' +
+    '<b>결과 그림이 저장되지 않을 수 있습니다.</b> 타자 연습은 그대로 되지만, 기록은 이 앱 안에만 남습니다.';
+  const steps = copyOnly
+    ? ['아래 <b>주소 복사</b>를 누르세요.',
+       '오른쪽 아래 <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르거나, <b>사파리</b> 주소창에 붙여 넣으세요.']
+    : chromeIntent
+      ? ['아래 <b>크롬에서 열기</b>를 누르세요.',
+         '크롬이 없으면 오른쪽 위 <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르세요.']
+      : ['아래 <b>다른 브라우저로 열기</b>를 누르세요.',
+         '열리지 않으면 ' + (IA.ios ? '화면의' : '오른쪽 위') + ' <b>메뉴</b>에서 「다른 브라우저로 열기」를 누르세요.'];
+  $('iaSteps').innerHTML = steps.map(s => '<li>' + s + '</li>').join('');
+  const label = copyOnly ? '주소 복사' : chromeIntent ? '크롬에서 열기' : '다른 브라우저로 열기';
+  $('iaGo').textContent = label;
+  $('iaGo2').textContent = label;
+  $('doneGo').textContent = label;
+  $('iaSub').textContent = copyOnly
+    ? '사파리에 붙여 넣거나, 오른쪽 아래 메뉴에서 「다른 브라우저로 열기」를 누르세요.'
+    : '타자 연습은 그대로 돼요. 그림을 저장하려면 브라우저를 옮겨 주세요.';
+
+  /* 윗머리 띠를 ✕ 로 닫았으면 새로 고쳐도 띠는 다시 띄우지 않는다(막는 창은 열 때마다 뜬다) */
+  let hidden = false;
+  try { hidden = sessionStorage.getItem('typing_practice.iahide') === '1'; } catch (e) { /* 무시 */ }
+  if (hidden) document.body.classList.remove('inapp');
+  /* 듣기는 앱 안에서도 된다 — 막는 창은 띄우지 않고, 파일 저장만 data: 주소로 돌려 받는다(downloadInApp) */
+}
+/* 창이 떠 있는 동안에는 뒤쪽 입력칸을 아예 만지지 못하게 한다 */
+function lockInApp(on) {
+  document.body.classList.toggle('ia-lock', on);
+  const w = document.querySelector('.wrap');
+  if (on) w.setAttribute('inert', ''); else w.removeAttribute('inert');
+  if (!on) $('iaModal').blur();
+}
+/* 아이폰에서 주소를 복사했으면 창 안에서 바로 알려 준다 — 토스트는 창 위에 잠깐 떴다 사라진다 */
+function iaCopied() {
+  $('iaDesc').innerHTML = '주소를 <b>복사했습니다.</b> 이제 <b>사파리</b>를 열고 주소창에 붙여 넣으세요.';
+  $('iaSteps').innerHTML = '<li>홈 화면에서 <b>사파리</b>를 엽니다.</li>' +
+    '<li>주소창을 길게 눌러 <b>붙여넣기</b> 하세요.</li>' +
+    '<li>또는 이 화면 오른쪽 아래 <b>메뉴</b> → 「다른 브라우저로 열기」.</li>';
+}
+
+/* ════════════════════════════════════════════════════════════
+   광고 (카카오 애드핏) — 자리는 여기 한 곳에서만 만든다
+   · 한 화면 3곳 (애드핏 운영정책: 한 페이지 4개 초과 게재 금지 · 본문 320×100 은 두지 않는다)
+     모바일 ① 맨 위 320×50 ② 저장 완료 카드 300×250 ③ 하단 오버형 320×50
+     PC     ① 맨 위 320×50 ② 옆 칸 맨 위(내 기록 위) 320×50 ③ 저장 완료 카드 300×250
+   · ins 는 자리마다 미리 만들어 두고 ba.min.js 는 맨 끝에 한 번만 부른다 —
+     애드핏 로더는 자기가 뜰 때 있는 ins 만 읽어서, 뒤늦게 넣은 ins 는 빈 채로 남는다
+   · 타자 연습 카드·결과 카드가 화면에 있는 동안, 입력칸에 커서가 있는 동안, 앱 안 안내 창을 띄운 동안에는 오버형을 내려 둔다
+     (핵심 행동 중 광고 노출 금지 · 단추 옆 오클릭 방지)
+   · 저장 완료 광고는 창으로 덮지 않고 본문에 카드로 펼친다(「콘텐츠를 덮거나 가리는 영역에 광고 배치 금지」)
+   · 앱 안에서 막는 창이 떠 있으면 오버형을 올리지 않는다
+   ※ 단위 ID 는 애드핏에서 크기별로 따로 발급받아 아래 units 에만 적으면 된다.
+     DAN-XXXX… 로 남아 있는 자리는 점선 자리표시자만 그리고 요청은 보내지 않는다.
+     같은 ID 를 한 화면에 함께 뜨는 두 자리에 쓰면 두 번 노출되어 정책 위반이다. */
+const AD = {
+  /* 애드핏 배너 크기는 160×600 · 250×250 · 300×250 · 320×100 · 320×50 · 728×90 뿐인데,
+     이 도구는 그중 휴대폰에서도 들어가는 320×50 · 300×250 만 쓴다 */
+  units: {
+    /* 애드핏에서 단위를 받으면 여기 네 곳만 바꾼다 — DAN-NEED… 로 남은 자리는 점선 자리표시자만 그리고 요청은 보내지 않는다 */
+    top:     { id: 'DAN-EUUsjNcEJstWJXFJ', w: 320, h: 50 },     /* 맨 위 · 모바일과 PC 크기가 같아 하나로 겸한다 */
+    side_pc: { id: 'DAN-A0HoCkmyfxLuk31Z', w: 320, h: 50 }, /* PC 옆 칸 맨 위(내 기록 위) */
+    done:    { id: 'DAN-YM24dNtav9BoLj5K', w: 300, h: 250 },   /* 저장 완료 카드 */
+    anchor:  { id: 'DAN-A5V7ZdtI1M4Tp0Vg', w: 320, h: 50 }   /* 모바일 하단 오버형 */
+  },
+
+  iframeOk: true,   /* iframe 안에서도 띄운다(다른 도구들과 같게). 끄려면 false */
+  popup: true,      /* 저장 완료 카드 */
+  overlay: true,    /* 하단 오버형 */
+  init() {
+    if (this.started) return;
+    this.started = true;
+    this.off = window.top !== window.self && !this.iframeOk;
+    this.pc = window.matchMedia('(min-width:980px)').matches;
+    if (this.off) { document.body.classList.add('no-ad'); return; }  /* 빈 자리가 남지 않게 접는다 */
+    this.put($('ad-top'), 'top');
+    if (this.pc) this.put($('ad-side'), 'side_pc');
+    /* 숨어 있는 자리(하단 오버형·저장 완료 카드)는 화면에 나온 다음에 부른다 —
+       안 보이는 동안 부르면 보는 사람 없이 노출만 잡히고, 애드핏도 「노출수를 인위적으로 늘리는 수단」을 금지한다 */
+    this.load();
+  },
+  /* 자리에 ins 를 만들어 둔다. 단위 ID 를 아직 안 넣었으면 점선 자리만 그리고 요청은 보내지 않는다.
+     높이는 min-height 로 — 내려온 광고가 적어 놓은 높이보다 길어도 잘리지 않게 */
+  put(box, key, preload) {
+    const u = this.units[key];
+    if (!box || !u || box.dataset.ad) return;
+    if (document.querySelectorAll('ins.kakao_ad_area').length >= 4) return;
+    box.dataset.ad = key;
+    box.style.width = u.w + 'px';
+    if (/XXXX|NEED/.test(u.id)) { box.style.height = u.h + 'px'; box.innerHTML = '<div class="ad-ph">광고 ' + u.w + ' × ' + u.h + '</div>'; return; }
+    box.style.minHeight = u.h + 'px';
+    /* 광고가 안 내려오면 빈 칸이 남는다 — 공식 콜백으로 접는다. 단위가 여럿이면 이름이 서로 달라야 한다 */
+    const fail = 'adNone_' + key;
+    window[fail] = () => {
+      box.classList.add('ad-none');
+      if (key === 'anchor') { this.closed = true; this.sync(); }
+      if (key === 'done') { const w = $('doneAd'); if (w) w.classList.add('ad-none'); }
+    };
+    const ins = document.createElement('ins');
+    ins.className = 'kakao_ad_area'; ins.style.display = 'none';
+    ins.setAttribute('data-ad-unit', u.id);
+    ins.setAttribute('data-ad-width', String(u.w));
+    ins.setAttribute('data-ad-height', String(u.h));
+    ins.setAttribute('data-ad-onfail', fail);
+    /* preload 를 켜면 애드핏이 「보이는 자리인가」 검사를 건너뛰고 0.7초마다 도는
+       preload 차례에 그려 넣는다 — 방금 펼친 자리를 바로 채우려고 쓴다 */
+    if (preload) ins.setAttribute('data-ad-preload', 'Y');
+    box.appendChild(ins);
+    this.need = true;
+  },
+  /* 숨어 있던 자리를 화면에 내놓은 뒤에 부른다. 기다리지 않게 render 도 한 번 찔러 준다 */
+  show(box, key) {
+    if (this.off || !this.started || !box || box.dataset.ad) return;
+    this.put(box, key, true);
+    this.load();
+    try {
+      const ins = box.querySelector('ins');
+      if (ins && window.adfit && typeof window.adfit.render === 'function') window.adfit.render(ins);
+    } catch (e) { /* 안 되면 0.7초 뒤 preload 차례가 채운다 */ }
+  },
+  load() {
+    if (!this.need || this.loaded) return;
+    this.loaded = true;
+    const s = document.createElement('script');
+    s.type = 'text/javascript'; s.async = true;
+    s.src = 'https://t1.kakaocdn.net/kas/static/ba.min.js';
+    document.body.appendChild(s);
+  },
+  onScreen(el) {
+    if (!el || el.classList.contains('hide')) return false;
+    const r = el.getBoundingClientRect();
+    return r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  },
+  /* 하단 오버형 — 아래쪽 안내 글(기본 자리·타수 기준·자주 묻는 질문)을 읽는 구간에서만 올라온다.
+     연습·결과·완료 카드 가운데 하나라도 화면에 보이면 내린다. 앱 안 안내 창이 떠 있어도 내린다 */
+  sync() {
+    if (this.off || this.pc || !this.overlay || !this.started) return;
+    const modal = document.body.classList.contains('ia-lock');
+    const ae = document.activeElement;
+    const typing = !!(ae && ae.closest && ae.closest('.wrap') &&
+      (/^(SELECT|TEXTAREA)$/.test(ae.tagName) || (ae.tagName === 'INPUT' && !/^(checkbox|radio|button|file|range|color)$/.test(ae.type))));
+    const working = WORK_CARDS.some(id => this.onScreen($(id)));
+    const show = !this.closed && !modal && !typing && !working && !GAME.on && !TY.running && window.scrollY > 320;
+    const was = document.body.classList.contains('anch');
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    $('anchor').classList.toggle('on', show);
+    document.body.classList.toggle('anch', show);
+    /* 이미 맨 아래였으면 늘어난 여백만큼 다시 내려 마지막 줄이 바에 가리지 않게 */
+    if (show && !was && atBottom) window.scrollTo(0, document.documentElement.scrollHeight);
+    if (show) this.show($('ad-anchor'), 'anchor');
+  },
+  /* 파일을 저장하면 완료 카드를 펼치고 그쪽을 보여 준다 — 창으로 덮지 않는다 */
+  done(msg, steps) {
+    $('doneMsg').textContent = msg;
+    $('doneSteps').innerHTML = (steps || []).map(x => '<li>' + x + '</li>').join('');
+    $('doneCard').classList.remove('hide');
+    if (this.popup && !this.off) this.show($('ad-done'), 'done');
+    clearTimeout(this.goT);
+    this.goT = setTimeout(() => { $('doneCard').scrollIntoView({ behavior: 'smooth', block: 'center' }); this.sync(); }, 250);
+  },
+  hideDone() { $('doneCard').classList.add('hide'); this.sync(); }
+};
+/* 오버형을 내려 두는 카드 — 입력칸·단추가 있는 곳. 치는 중(TY.running)·게임 중에도 내린다 */
+const WORK_CARDS = ['typeCard', 'resCard', 'recCard', 'doneCard'];
+/* 저장 완료 카드 — 결과 그림 저장은 DONE 으로 부른다 */
+const DONE = { show: (msg, steps) => AD.done(msg, steps), hide: () => AD.hideDone() };
+
+/* ════════════════════════════════════════════════════════════
+   화면 묶기 — 언어·연습 종류·단계·글 고르기, 입력칸, 게임, 결과 단추, 받은 기록 링크(#r=)
+   ════════════════════════════════════════════════════════════ */
+function setBodyMode() {
+  Object.keys(MODES).forEach(m => document.body.classList.toggle('m-' + m, TY.mode === m));
+}
+function drawOpts() {
+  const L = TY.lang;
+  $('modeSeg').innerHTML = Object.keys(MODES).map(m => '<button type="button" data-m="' + m + '" aria-pressed="' + (TY.mode === m) + '" class="' + (TY.mode === m ? 'on' : '') + '"><span aria-hidden="true">' + MODES[m].ico + '</span>' + MODES[m].name + '</button>').join('');
+  const ds = TX.drill[L];
+  if (!ds.some(d => d.id === TY.drill)) TY.drill = ds[0].id;
+  $('drillChips').innerHTML = ds.map((d, i) => '<button type="button" data-d="' + d.id + '" class="' + (TY.drill === d.id ? 'on' : '') + '">' + (i + 1) + '. ' + d.name + '<small>' + esc(d.sub) + '</small></button>').join('');
+  const ls = TX.long[L];
+  if (!ls.some(d => d.id === TY.longId)) TY.longId = ls[0].id;
+  $('longSel').innerHTML = ls.map(d => '<option value="' + d.id + '"' + (d.id === TY.longId ? ' selected' : '') + '>' + esc(d.t) + ' — ' + esc(d.a) + '</option>').join('');
+  [...$('langSeg').children].forEach(b => { const on = b.dataset.l === L; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  [...$('cntSeg').children].forEach(b => b.classList.toggle('on', +b.dataset.v === TY.cnt));
+  [...$('limSeg').children].forEach(b => b.classList.toggle('on', +b.dataset.v === TY.limit));
+  $('cntSeg').setAttribute('aria-label', TY.mode === 'words' ? '낱말 수' : '줄 수');
+  [...$('cntSeg').children].forEach(b => { b.textContent = TY.mode === 'words' ? (+b.dataset.v * 2) + '개' : TY.mode === 'drill' ? b.dataset.v + '줄' : b.dataset.v + '문장'; });
+  $('recLang').textContent = L === 'ko' ? '한글' : '영문';
+  setBodyMode();
+}
+function savePrefs() { lsSet('prefs', JSON.stringify({ l: TY.lang, m: TY.mode, d: TY.drill, lo: TY.longId, c: TY.cnt, t: TY.limit })); }
+function apply(focus) { drawOpts(); KBD.setLang(TY.lang); savePrefs(); TY.reset(focus); RECVIEW.draw(); }
+
+function loadHash() {
+  const m = /^#r=(ko|en)\.(drill|words|short|long|game)\.(\d{1,4})\.(\d{1,4})\.(\d{1,5})(?:\.(\d{1,7}))?/.exec(location.hash || '');
+  if (!m) return;
+  const c = { l: m[1], m: m[2], c: +m[3], a: +m[4] / 10, t: +m[5], g: +(m[6] || 0) };
+  if (c.c > 2000 || c.a > 100) return;
+  RESULT.challenge = c;
+  $('gotTxt').textContent = '받은 기록 — ' + (c.l === 'ko' ? '한글 ' : '영문 ') + MODES[c.m].name + ' ' + (c.m === 'game' ? c.g.toLocaleString() + '점' : c.c + '타 · 정확도 ' + c.a + '%') + '. 같은 연습으로 겨뤄 보세요!';
+  $('gotBar').classList.remove('hide');
+}
+
+function init() {
+  /* 지난번 고른 것 */
+  try { const p = JSON.parse(lsGet('prefs') || '{}'); if (p.l) { TY.lang = p.l === 'en' ? 'en' : 'ko'; TY.mode = MODES[p.m] ? p.m : 'short'; TY.drill = p.d || 'home'; TY.longId = p.lo || TY.longId; TY.cnt = [5, 10, 20].includes(p.c) ? p.c : 10; TY.limit = [0, 60, 180, 300].includes(p.t) ? p.t : 0; } } catch (e) { /* 무시 */ }
+  const fz = +(lsGet('fz') || 0); if (fz) document.documentElement.style.setProperty('--fz', fz + 'px');
+  KBD.init($('kbd'));
+  /* 결과 열지도는 같은 키보드를 작게 */
+  $('resKbd').innerHTML = $('kbd').innerHTML;
+  $('fingerLegend').innerHTML = FINGER_NAME.map((n, i) => '<span><i class="fdot" style="background:' + FINGER_COLOR[i] + '"></i>' + n + '</span>').join('');
+  /* 휴대폰은 화면 키보드를 기본으로 숨긴다(자판 앱이 화면 절반을 차지한다) */
+  const kb = lsGet('kbd');
+  $('inKbd').checked = kb ? kb === '1' : !coarse();
+  document.body.classList.toggle('nokbd', !$('inKbd').checked);
+  $('inKbd').addEventListener('change', () => { document.body.classList.toggle('nokbd', !$('inKbd').checked); lsSet('kbd', $('inKbd').checked ? '1' : '0'); });
+  $('inSnd').checked = lsGet('snd') === '1'; SND.on = $('inSnd').checked;
+  $('inSnd').addEventListener('change', () => { SND.on = $('inSnd').checked; lsSet('snd', SND.on ? '1' : '0'); if (SND.on) SND.key(); });
+  const zoom = d => {
+    const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fz')) || 26;
+    const v = clamp(cur + d, 16, 40); document.documentElement.style.setProperty('--fz', v + 'px'); lsSet('fz', String(v));
+  };
+  $('btnSmall').addEventListener('click', () => zoom(-2));
+  $('btnBig').addEventListener('click', () => zoom(2));
+
+  $('langSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.l === TY.lang) return; TY.lang = b.dataset.l; apply(true); });
+  $('modeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; TY.mode = b.dataset.m; apply(true); });
+  $('drillChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; TY.drill = b.dataset.d; apply(true); });
+  $('longSel').addEventListener('change', () => { TY.longId = $('longSel').value; apply(true); });
+  $('limSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; TY.limit = +b.dataset.v; apply(true); });
+  $('cntSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; TY.cnt = +b.dataset.v; apply(true); });
+  $('btnRestart').addEventListener('click', () => { TY.reset(true); if (TY.mode !== 'game') $('typeCard').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  $('btnOther').addEventListener('click', () => {
+    if (TY.mode === 'long') { const ls = TX.long[TY.lang]; const i = ls.findIndex(d => d.id === TY.longId); TY.longId = ls[(i + 1) % ls.length].id; }
+    else if (TY.mode === 'drill') { const ds = TX.drill[TY.lang]; const i = ds.findIndex(d => d.id === TY.drill); TY.drill = ds[(i + 1) % ds.length].id; }
+    apply(true);
+  });
+
+  /* 입력칸 */
+  const inp = $('tyIn');
+  inp.addEventListener('input', () => TY.onInput());
+  inp.addEventListener('keydown', e => { KBD.flash(e.code); if (SND.on && !e.repeat && e.key !== 'Shift') SND.key(); TY.onKey(e); });
+  inp.addEventListener('compositionstart', () => { TY.composing = true; });
+  inp.addEventListener('compositionend', () => { TY.composing = false; if (TY.pendSubmit) { TY.pendSubmit = false; setTimeout(() => TY.submit(), 0); } else { TY.render(); TY.stats(); } });
+  inp.addEventListener('paste', e => { e.preventDefault(); toast('연습 칸에는 붙여넣기를 할 수 없어요 — 직접 쳐 주세요', 2200); });
+  inp.addEventListener('drop', e => e.preventDefault());
+  inp.addEventListener('focus', () => { if (coarse()) setTimeout(() => $('tyBox').scrollIntoView({ block: 'center', behavior: 'smooth' }), 300); AD.sync(); });
+  $('btnNext').addEventListener('click', () => { TY.composing = false; TY.submit(); inp.focus({ preventScroll: true }); });
+  $('tyNow').addEventListener('click', () => inp.focus());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { TY.hidAt = performance.now(); GAME.paused = true; }
+    else { if (TY.hidAt && TY.running) TY.paused += performance.now() - TY.hidAt; TY.hidAt = 0; GAME.paused = false; }
+  });
+
+  /* 게임 */
+  const gi = $('gameIn');
+  $('gameGo').addEventListener('click', () => GAME.start());
+  gi.addEventListener('keydown', e => {
+    KBD.flash(e.code); if (SND.on && !e.repeat && e.key !== 'Shift') SND.key();
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const go = () => { GAME.shoot(gi.value); gi.value = ''; };
+      if (e.isComposing || e.keyCode === 229) setTimeout(go, 30); else go();
+    }
+  });
+  gi.addEventListener('input', () => { if (/\s$/.test(gi.value) && gi.value.trim()) { GAME.shoot(gi.value); gi.value = ''; } else if (!gi.value.trim()) gi.value = ''; });
+  gi.addEventListener('paste', e => e.preventDefault());
+  /* 휴대폰 자판이 올라오면 보이는 높이가 줄어든다 — 풍선 마당을 그만큼 줄여 입력칸과 함께 보이게 */
+  const fitGame = () => {
+    const vv = window.visualViewport;
+    if (!coarse() || !vv || document.activeElement !== gi) { $('gameWrap').style.removeProperty('--gh'); return; }
+    $('gameWrap').style.setProperty('--gh', clamp(Math.round(vv.height - 150), 190, 420) + 'px');
+    $('gameWrap').scrollIntoView({ block: 'start' });
+  };
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fitGame);
+  gi.addEventListener('focus', () => setTimeout(fitGame, 350));
+  gi.addEventListener('blur', () => setTimeout(fitGame, 100));
+
+  /* 결과 */
+  $('btnResAgain').addEventListener('click', () => { if (TY.mode === 'game') { GAME.start(); RESULT.hide(); } else TY.reset(true); $('typeCard').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  $('btnResNext').addEventListener('click', () => $('btnOther').click());
+  $('btnResPng').addEventListener('click', () => RESULT.png());
+  $('btnResLink').addEventListener('click', () => RESULT.link());
+  $('recDel').addEventListener('click', () => { if (!confirm('이 기기에 남은 타자 기록을 모두 지울까요?')) return; lsSet('rec', '[]'); RECVIEW.draw(); toast('기록을 지웠어요', 1600); });
+  /* 받은 기록 */
+  $('gotGo').addEventListener('click', () => {
+    const c = RESULT.challenge; if (!c) return;
+    TY.lang = c.l; TY.mode = c.m; apply(true);
+    $('gotBar').classList.add('hide');
+    toast('🏁 받은 기록: ' + (c.m === 'game' ? c.g.toLocaleString() + '점' : c.c + '타') + ' — 시작!', 2200);
+    if (c.m === 'game') GAME.start();
+  });
+  $('gotX').addEventListener('click', () => $('gotBar').classList.add('hide'));
+
+  loadHash();
+  apply(false);
+  initInApp();
+
+  $('doneHide').addEventListener('click', () => DONE.hide());
+  $('iaGo').addEventListener('click', goExternal);
+  $('iaGo2').addEventListener('click', goExternal);
+  $('doneGo').addEventListener('click', goExternal);
+  $('iaStay').addEventListener('click', () => lockInApp(false));
+  $('iaX').addEventListener('click', () => { document.body.classList.remove('inapp'); try { sessionStorage.setItem('typing_practice.iahide', '1'); } catch (e) { /* 무시 */ } });
+  const adSync = () => AD.sync();
+  window.addEventListener('scroll', adSync, { passive: true });
+  window.addEventListener('resize', adSync);
+  document.addEventListener('focusin', adSync);
+  document.addEventListener('focusout', () => setTimeout(adSync, 60));
+  $('anchorX').addEventListener('click', () => { AD.closed = true; AD.sync(); });
+  if (IA.on) $('doneInapp').classList.remove('hide');
+  let rt = 0;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => RECVIEW.draw(), 150); });
+  /* PC 는 바로 칠 수 있게 입력칸에 커서를 둔다 */
+  if (!coarse() && TY.mode !== 'game') setTimeout(() => $('tyIn').focus({ preventScroll: true }), 50);
+  AD.init();
+}
+function goExternal() {
+  const u = externalUrl();
+  if (u) location.href = u; else { copyAddr(true); iaCopied(); }
+}
+window.addEventListener('error', e => { (window.__errs = window.__errs || []).push(String(e.message)); });
+init();
+</script>
+</body>
+</html>
