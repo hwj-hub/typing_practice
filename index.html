@@ -511,6 +511,16 @@ body.m-game .gamewrap{display:block}
 
 @media (max-width:600px){
   :root{--fz:22px}
+  .kbd{min-width:0;gap:3px}
+  .krow{gap:3px}
+  .key{height:36px;border-radius:6px}
+  .key .ko + .en{display:none}
+  .key:not(.wide) .en{left:0;right:0;top:auto;position:static;font-size:12px}
+  .key.wide .en{font-size:9px}
+  .key .ko{font-size:13px}
+  .key .ko i{display:none}
+  .key.bump::after{bottom:4px}
+  .kbd.en-mode .key .ko + .en{display:block;font-size:13px}
   .langseg{flex:1 1 100%;justify-content:center}
   .langseg button{flex:1 1 0}
   .modeseg{flex-wrap:wrap;overflow:visible;flex-basis:100%}
@@ -1117,7 +1127,7 @@ const TX = {
         '다시 천고의 뒤에', '백마 타고 오는 초인이 있어', '이 광야에서 목 놓아 부르게 하리라'] },
       { id: 'silence', t: '님의 침묵', a: '한용운', lines: ['님은 갔습니다. 아아, 사랑하는 나의 님은 갔습니다.', '푸른 산빛을 깨치고 단풍나무 숲을 향하여 난 작은 길을 걸어서,', '차마 떨치고 갔습니다.',
         '황금의 꽃같이 굳고 빛나던 옛 맹세는', '차디찬 티끌이 되어서 한숨의 미풍에 날아갔습니다.', '날카로운 첫 키스의 추억은 나의 운명의 지침을 돌려놓고,', '뒷걸음쳐서 사라졌습니다.',
-        '나는 향기로운 님의 말소리에 귀먹고,', '꽃다운 님의 얼굴에 눈멀었습니다.', '우리는 만날 때에 떠날 것을 염려하는 것과 같이,', '떠날 때에 다시 만날 것을 믿습니다.',
+        '나는 향기로운 님의 말소리에 귀먹고,', '꽃다운 님의 얼굴에 눈멀었습니다.', '사랑도 사람의 일이라, 만날 때에 미리 떠날 것을 염려하고 경계하지 아니한 것은 아니지만,', '이별은 뜻밖의 일이 되고, 놀란 가슴은 새로운 슬픔에 터집니다.', '그러나 이별을 쓸데없는 눈물의 원천을 만들고 마는 것은', '스스로 사랑을 깨치는 것인 줄 아는 까닭에,', '걷잡을 수 없는 슬픔의 힘을 옮겨서 새 희망의 정수박이에 들어부었습니다.', '우리는 만날 때에 떠날 것을 염려하는 것과 같이,', '떠날 때에 다시 만날 것을 믿습니다.',
         '아아, 님은 갔지마는 나는 님을 보내지 아니하였습니다.', '제 곡조를 못 이기는 사랑의 노래는 님의 침묵을 휩싸고 돕니다.'] },
       { id: 'buckwheat', t: '메밀꽃 필 무렵 (한 대목)', a: '이효석', lines: ['길은 지금 긴 산허리에 걸려 있다.', '밤중을 지난 무렵인지 죽은 듯이 고요한 속에서', '짐승 같은 달의 숨소리가 손에 잡힐 듯이 들리며,',
         '콩포기와 옥수수 잎새가 한층 달에 푸르게 젖었다.', '산허리는 온통 메밀밭이어서 피기 시작한 꽃이', '소금을 뿌린 듯이 흐붓한 달빛에 숨이 막힐 지경이다.'] },
@@ -1411,7 +1421,9 @@ const TY = {
       if (k >= t.length) { this.miss.Backspace = (this.miss.Backspace || 0) + 1; continue; }   /* 더 친 글자 */
       const ts = strokes(t[k]), ys = v[k] ? strokes(v[k]) : [];
       let x = 0; while (x < ts.length && ts[x] === ys[x]) x++;
-      const key = JAMO_KEY[ts[Math.min(x, ts.length - 1)]] || CH_KEY[ts[Math.min(x, ts.length - 1)]];
+      /* 처음 어긋난 자판 — 목표 글자를 다 친 뒤에 더 누른 자모(「치」를 「칙」으로)는 그 더 누른 글쇠를 센다 */
+      const mj = x < ts.length ? ts[x] : (ys[x] || ts[ts.length - 1]);
+      const key = JAMO_KEY[mj] || CH_KEY[mj];
       if (key) this.miss[key[0]] = (this.miss[key[0]] || 0) + 1;
       if (t[k] !== ' ') this.wrong[t[k]] = (this.wrong[t[k]] || 0) + 1;
     }
@@ -1614,7 +1626,8 @@ function copyText(text, msg) {
 const REC = {
   list() { try { return JSON.parse(lsGet('rec') || '[]'); } catch (e) { return []; } },
   add(r) { const l = this.list(); l.push(r); while (l.length > 300) l.shift(); lsSet('rec', JSON.stringify(l)); },
-  best(lang, mode) { let b = null; for (const r of this.list()) if (r.l === lang && r.m === mode && (!b || r.c > b.c)) b = r; return b; }
+  /* 풍선 게임은 기다리는 시간까지 들어가 타수가 낮게 나온다 — 게임 기록은 점수로 견준다 */
+  best(lang, mode) { const v = r => mode === 'game' ? (r.g || 0) : r.c; let b = null; for (const r of this.list()) if (r.l === lang && r.m === mode && (!b || v(r) > v(b))) b = r; return b; }
 };
 const RESULT = {
   last: null, challenge: null,
@@ -1643,6 +1656,7 @@ const RESULT = {
     if (!human) msg = '사람 손으로 치기 어려운 속도라 기록에는 넣지 않았어요. 자동 입력 도구를 쓰지 않았는지 확인해 주세요.';
     else if (!valid) msg = '너무 짧게 쳐서 기록에는 넣지 않았어요.';
     else if (!prev) msg = '첫 기록이에요! 같은 연습을 다시 하면 늘어난 만큼 보여 드려요.';
+    else if (r.mode === 'game') msg = (r.score || 0) > (prev.g || 0) ? '🎉 게임 최고 점수 경신! 지난 최고 ' + (prev.g || 0).toLocaleString() + '점' : '게임 최고 점수는 <b>' + (prev.g || 0).toLocaleString() + '점</b>이에요. 한 판 더!';
     else if (r.cpm > prev.c) msg = '🎉 최고 기록 경신! 지난 최고 ' + prev.c + '타보다 <b>' + (r.cpm - prev.c) + '타</b> 빨라졌어요.';
     else msg = '이 연습 최고 기록은 <b>' + prev.c + '타</b>예요. ' + (prev.c - r.cpm <= 15 ? '거의 다 왔어요!' : '조금만 더!');
     if (this.challenge && this.challenge.l === r.lang && this.challenge.m === r.mode) {
@@ -1720,9 +1734,9 @@ const RECVIEW = {
     const mine = all.filter(r => r.l === L).slice(-8).reverse();
     $('recList').innerHTML = mine.length ? mine.map(r => {
       const d = new Date(r.d), lab = r.m === 'drill' ? '자리 연습' : MODES[r.m] ? MODES[r.m].name : r.m;
-      return '<li><span class="rd">' + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + '</span><span class="rm">' + lab + '</span><b>' + r.c + '타</b><span class="ra">' + r.a + '%</span></li>';
+      return '<li><span class="rd">' + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + '</span><span class="rm">' + lab + '</span><b>' + (r.m === 'game' ? (r.g || 0).toLocaleString() + '점' : r.c + '타') + '</b><span class="ra">' + r.a + '%</span></li>';
     }).join('') : '<li class="empty">아직 기록이 없어요. 연습을 한 번 끝내면 여기에 쌓여요.</li>';
-    const bests = Object.keys(MODES).map(m => { const b = REC.best(L, m); return b ? '<span class="bst">' + MODES[m].ico + ' ' + MODES[m].name + ' <b>' + b.c + '타</b></span>' : ''; }).join('');
+    const bests = Object.keys(MODES).map(m => { const b = REC.best(L, m); return b ? '<span class="bst">' + MODES[m].ico + ' ' + MODES[m].name + ' <b>' + (m === 'game' ? (b.g || 0).toLocaleString() + '점' : b.c + '타') + '</b></span>' : ''; }).join('');
     $('recBest').innerHTML = bests;
     $('recDel').disabled = !all.length;
     /* 그래프 */
@@ -1733,7 +1747,7 @@ const RECVIEW = {
     const dark = matchMedia('(prefers-color-scheme:dark)').matches;
     g.strokeStyle = dark ? '#28304a' : '#e2e8f0'; g.lineWidth = 1;
     for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(0, k * H / 4); g.lineTo(W, k * H / 4); g.stroke(); }
-    if (pts.length < 2) { g.fillStyle = dark ? '#a7b0c9' : '#64748b'; g.font = '600 12px sans-serif'; g.textAlign = 'center'; g.fillText('기록이 두 번 넘게 쌓이면 그래프가 그려져요', W / 2, H / 2 + 4); return; }
+    if (pts.length < 2) { g.fillStyle = dark ? '#a7b0c9' : '#64748b'; g.font = '600 12px sans-serif'; g.textAlign = 'center'; g.fillText('기록이 두 번 이상 쌓이면 그래프가 그려져요', W / 2, H / 2 + 4); return; }
     const mx = Math.max(100, ...pts.map(p => p.c)) * 1.15;
     const X = i => 14 + i * (W - 28) / (pts.length - 1), Y = c => H - 10 - c / mx * (H - 24);
     g.strokeStyle = dark ? '#67e8f9' : '#0891b2'; g.lineWidth = 2.5; g.lineJoin = 'round';
